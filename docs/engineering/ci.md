@@ -24,7 +24,13 @@ contexts: `checks (ubuntu-24.04)`, `checks (macos-15)`, `checks (windows-2025)`,
 sole maintainer. Enforce no force pushes/deletions and resolve conversations.
 Record actual settings/API limitations in the session evidence before claiming
 protection. Main currently contains only the initial planning bootstrap; M0 PRs
-must be reviewed in dependency order.
+must be reviewed in dependency order. Basic protection is active: no force
+push/deletion, admin enforcement and conversation resolution. Required status
+contexts are not yet active because the workflow has not reached main. All five
+initial jobs passed in [the actual CI run](https://github.com/koros/FileSync/actions/runs/46915626303).
+The runtime slice adds `api` and `compose` jobs; observe those results before
+requiring them. The coverage job now runs real isolated PostgreSQL/process tests
+and publishes both LCOV and live contract reports.
 
 One verified owner exists. No independent reviewer is fabricated. Governance
 requires human review for behavior and independent review for security boundaries,

@@ -16,13 +16,107 @@ fn version_is_machine_readable() -> std::io::Result<()> {
 
 #[test]
 fn unsupported_invocation_fails_explicitly() -> std::io::Result<()> {
-    for arguments in [vec![], vec!["serve"], vec!["--version", "unexpected"]] {
+    for arguments in [vec![], vec!["--version", "unexpected"]] {
         let output = Command::new(env!("CARGO_BIN_EXE_filesync-server"))
             .args(arguments)
             .output()?;
         assert_eq!(output.status.code(), Some(2));
         assert!(output.stdout.is_empty());
-        assert!(String::from_utf8_lossy(&output.stderr).contains("not implemented"));
+        assert!(String::from_utf8_lossy(&output.stderr).contains("Usage:"));
     }
+    Ok(())
+}
+
+#[test]
+fn no_default_credentials() -> std::io::Result<()> {
+    for command in ["serve", "migrate"] {
+        let output = Command::new(env!("CARGO_BIN_EXE_filesync-server"))
+            .arg(command)
+            .env_remove("FILESYNC_DATABASE_URL_FILE")
+            .output()?;
+        assert_eq!(output.status.code(), Some(1));
+        assert!(String::from_utf8_lossy(&output.stderr).contains("no default credentials"));
+        assert!(output.stdout.is_empty());
+    }
+    Ok(())
+}
+
+struct ConfigFixture {
+    directory: std::path::PathBuf,
+    path: std::path::PathBuf,
+}
+
+impl ConfigFixture {
+    fn new(contents: &[u8]) -> std::io::Result<Self> {
+        use std::io::Write;
+        use std::sync::atomic::{AtomicU64, Ordering};
+        static SEQUENCE: AtomicU64 = AtomicU64::new(0);
+        let directory = std::env::temp_dir().join(format!(
+            "filesync-config-{}-{}",
+            std::process::id(),
+            SEQUENCE.fetch_add(1, Ordering::Relaxed)
+        ));
+        std::fs::create_dir(&directory)?;
+        let path = directory.join("database-url");
+        let mut options = std::fs::OpenOptions::new();
+        options.create_new(true).write(true);
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::OpenOptionsExt;
+            options.mode(0o600);
+        }
+        options.open(&path)?.write_all(contents)?;
+        Ok(Self { directory, path })
+    }
+}
+
+impl Drop for ConfigFixture {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_file(&self.path);
+        let _ = std::fs::remove_dir(&self.directory);
+    }
+}
+
+#[test]
+fn invalid_database_configuration_is_bounded_and_redacted() -> std::io::Result<()> {
+    for contents in [
+        Vec::new(),
+        vec![b'x'; 8193],
+        b"not-a-database-url\n".to_vec(),
+        vec![0xff],
+    ] {
+        let fixture = ConfigFixture::new(&contents)?;
+        let output = Command::new(env!("CARGO_BIN_EXE_filesync-server"))
+            .arg("serve")
+            .env("FILESYNC_DATABASE_URL_FILE", &fixture.path)
+            .output()?;
+        assert_eq!(output.status.code(), Some(1));
+        assert!(output.stdout.is_empty());
+        let message = String::from_utf8_lossy(&output.stderr);
+        assert!(!message.contains("not-a-database-url"));
+        assert!(message.len() < 256);
+    }
+    let fixture = ConfigFixture::new(b"placeholder")?;
+    std::fs::remove_file(&fixture.path)?;
+    let output = Command::new(env!("CARGO_BIN_EXE_filesync-server"))
+        .arg("migrate")
+        .env("FILESYNC_DATABASE_URL_FILE", &fixture.path)
+        .output()?;
+    assert_eq!(output.status.code(), Some(1));
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn database_configuration_rejects_broad_permissions() -> std::io::Result<()> {
+    use std::os::unix::fs::PermissionsExt;
+    let fixture = ConfigFixture::new(b"placeholder")?;
+    std::fs::set_permissions(&fixture.path, std::fs::Permissions::from_mode(0o644))?;
+    let output = Command::new(env!("CARGO_BIN_EXE_filesync-server"))
+        .arg("serve")
+        .env("FILESYNC_DATABASE_URL_FILE", &fixture.path)
+        .output()?;
+    assert_eq!(output.status.code(), Some(1));
+    assert!(String::from_utf8_lossy(&output.stderr).contains("only to its owner"));
     Ok(())
 }

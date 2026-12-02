@@ -25,6 +25,7 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with:
           python-version: '3.13'
@@ -43,21 +44,59 @@ jobs:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Install locked contract tools
+        run: python -m pip install --require-hashes -r requirements/dev.txt
       - name: Install pinned coverage tool
         run: |
           rustup component add llvm-tools-preview
           cargo install cargo-llvm-cov --version 0.9.2 --locked
-      - name: Enforce workspace line coverage
-        run: |
-          mkdir -p target/coverage
-          cargo llvm-cov --workspace --all-targets --locked --fail-under-lines 80 --lcov --output-path target/coverage/lcov.info
+      - name: Enforce coverage with real PostgreSQL and live process smoke
+        run: python scripts/check coverage
       - uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         if: always()
         with:
           name: rust-coverage
-          path: target/coverage/
+          path: |
+            target/coverage/
+            target/test-reports/
           if-no-files-found: error
           retention-days: 14
+
+  api:
+    name: api
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - run: python -m pip install --require-hashes -r requirements/dev.txt
+      - run: python scripts/api_check.py
+      - name: Install pinned compatibility checker
+        run: go install github.com/oasdiff/oasdiff@v1.41.0
+      - name: Check release/PR-base compatibility and negative fixture
+        run: PATH="$(go env GOPATH)/bin:$PATH" python scripts/api_compat.py --self-test
+
+  compose:
+    name: compose
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+      - name: Build clean stack and verify migration/health/non-root operation
+        run: python scripts/compose_smoke.py
 
   supply-chain:
     name: supply-chain

@@ -1,17 +1,85 @@
-//! FileSync server bootstrap. Network and storage services are not implemented.
+//! Explicit FileSync M0 status server and migration command.
 // SPDX-License-Identifier: Apache-2.0
 
-use std::process::ExitCode;
+use std::{io::Read, net::SocketAddr, path::Path, process::ExitCode};
 
-fn main() -> ExitCode {
-    match std::env::args().skip(1).collect::<Vec<_>>().as_slice() {
+#[tokio::main]
+async fn main() -> ExitCode {
+    let arguments: Vec<_> = std::env::args().skip(1).collect();
+    match arguments.as_slice() {
         [argument] if argument == "--version" => {
             println!("filesync-server {}", env!("CARGO_PKG_VERSION"));
             ExitCode::SUCCESS
         }
+        [argument] if argument == "serve" || argument == "migrate" => match start(argument).await {
+            Ok(()) => ExitCode::SUCCESS,
+            Err(message) => {
+                eprintln!("{message}");
+                ExitCode::FAILURE
+            }
+        },
         _ => {
-            eprintln!("Usage: filesync-server --version\nServer runtime is not implemented yet.");
+            eprintln!("Usage: filesync-server --version | serve | migrate");
             ExitCode::from(2)
         }
     }
+}
+
+fn database_url(path: &Path) -> Result<String, &'static str> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let metadata = path
+            .metadata()
+            .map_err(|_| "Cannot read database configuration")?;
+        if metadata.permissions().mode() & 0o077 != 0 {
+            return Err("Database configuration must be accessible only to its owner");
+        }
+    }
+    let mut value = String::new();
+    std::fs::File::open(path)
+        .map_err(|_| "Cannot read database configuration")?
+        .take(8193)
+        .read_to_string(&mut value)
+        .map_err(|_| "Cannot read database configuration")?;
+    if value.trim().is_empty() || value.len() > 8192 {
+        return Err("Invalid database configuration");
+    }
+    Ok(value.trim().to_owned())
+}
+
+async fn start(command: &str) -> Result<(), &'static str> {
+    let path = std::env::var_os("FILESYNC_DATABASE_URL_FILE")
+        .ok_or("FILESYNC_DATABASE_URL_FILE is required; no default credentials exist")?;
+    let url = database_url(Path::new(&path))?;
+    let pool = filesync_server::connect(&url)
+        .await
+        .map_err(|_| "Database connection failed")?;
+    if command == "migrate" {
+        return filesync_server::migrate(&pool)
+            .await
+            .map_err(|_| "Database migration failed");
+    }
+    let bind: SocketAddr = std::env::var("FILESYNC_BIND")
+        .unwrap_or_else(|_| "127.0.0.1:8080".to_owned())
+        .parse()
+        .map_err(|_| "Invalid FILESYNC_BIND socket address")?;
+    if !bind.ip().is_loopback() && std::env::var("FILESYNC_DEV_HTTP").as_deref() != Ok("1") {
+        return Err("Non-loopback HTTP requires explicit FILESYNC_DEV_HTTP=1 for development");
+    }
+    let listener = tokio::net::TcpListener::bind(bind)
+        .await
+        .map_err(|_| "Cannot bind server listener")?;
+    println!(
+        "LISTENING {}",
+        listener
+            .local_addr()
+            .map_err(|_| "Cannot inspect listener")?
+    );
+    axum::serve(listener, filesync_server::router(pool))
+        .with_graceful_shutdown(async {
+            let _ = tokio::signal::ctrl_c().await;
+        })
+        .await
+        .map_err(|_| "Server transport failed")
 }

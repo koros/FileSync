@@ -38,8 +38,11 @@ inside the check commands.
 - `actionlint -shellcheck=`: workflow lint (shellcheck integration is not yet
   configured; workflow command tests remain authoritative).
 
-Integration, E2E, benchmarks and dev-up commands are introduced with working
-infrastructure in FS-005/008. They are not placeholder passing checks.
+`python scripts/check test-integration` runs the real temporary PostgreSQL and
+live status-process smoke. `python scripts/check dev-up` builds the local stack
+after explicit credential setup. Coverage also uses the real integration harness.
+See [stack instructions](../operations/development-stack.md). Sync E2E and
+benchmarks will be added with real behavior rather than placeholder passing checks.
 
 ```sh
 rustup component add llvm-tools-preview

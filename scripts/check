@@ -17,22 +17,34 @@ def run(*command):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["fast", "all", "coverage"], default="all", nargs="?")
+    parser.add_argument(
+        "stage",
+        choices=["fast", "all", "coverage", "test-integration", "dev-up"],
+        default="all",
+        nargs="?",
+    )
     args = parser.parse_args()
     if args.stage == "coverage":
-        (quality.ROOT / "target/coverage").mkdir(parents=True, exist_ok=True)
+        run(sys.executable, "scripts/integration.py", "--coverage")
+        return
+    if args.stage == "test-integration":
+        run(sys.executable, "scripts/integration.py")
+        return
+    if args.stage == "dev-up":
         run(
-            "cargo",
-            "llvm-cov",
-            "--workspace",
-            "--all-targets",
-            "--locked",
-            "--fail-under-lines",
-            "80",
-            "--lcov",
-            "--output-path",
-            "target/coverage/lcov.info",
+            "docker",
+            "compose",
+            "--env-file",
+            ".dev/compose.env",
+            "-f",
+            "deploy/compose/compose.yaml",
+            "-p",
+            "filesync-dev",
+            "up",
+            "--build",
+            "-d",
         )
+        return
         return
     run(sys.executable, "scripts/quality.py")
     run(sys.executable, "-m", "ruff", "check", "scripts", "tests")
@@ -55,6 +67,7 @@ def main():
     )
     run("cargo", "fmt", "--all", "--", "--check")
     if args.stage == "all":
+        run(sys.executable, "scripts/api_check.py")
         run("cargo", "build", "--workspace", "--locked")
         run(
             "cargo",

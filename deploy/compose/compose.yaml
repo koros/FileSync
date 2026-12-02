@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:18.7-bookworm@sha256:e742a2668255221388004f3a42b6150a2103f5054ab3a4a93ae9e4f01e551c35
+    environment:
+      POSTGRES_USER: filesync_dev
+      POSTGRES_DB: filesync_dev
+      POSTGRES_PASSWORD_FILE: /run/secrets/postgres_password
+    secrets:
+      - postgres_password
+    volumes:
+      - metadata:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U filesync_dev -d filesync_dev]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    restart: unless-stopped
+  server:
+    build:
+      context: ../..
+      dockerfile: deploy/compose/Dockerfile
+    image: 'filesync-dev:${FILESYNC_IMAGE_TAG:-local}'
+    user: '${FILESYNC_UID:?Run scripts/dev_setup.py}:${FILESYNC_GID:?Run scripts/dev_setup.py}'
+    environment:
+      FILESYNC_DATABASE_URL_FILE: /run/secrets/database_url
+      FILESYNC_BIND: 0.0.0.0:8080
+      FILESYNC_DEV_HTTP: '1'
+    secrets:
+      - database_url
+    ports:
+      - '127.0.0.1:${FILESYNC_PORT:-8080}:8080'
+    depends_on:
+      postgres:
+        condition: service_healthy
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, /usr/local/bin/filesync-healthcheck]
+      interval: 5s
+      timeout: 4s
+      retries: 12
+    stop_grace_period: 10s
+secrets:
+  postgres_password:
+    file: '${FILESYNC_SECRET_DIR:-../../.dev}/postgres-password'
+  database_url:
+    file: '${FILESYNC_SECRET_DIR:-../../.dev}/database-url'
+volumes:
+  metadata:
