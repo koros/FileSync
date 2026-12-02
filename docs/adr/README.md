@@ -7,4 +7,5 @@ security or product semantics. Link the real issue and review evidence.
 - [0001: License](0001-license.md)
 - [0002: Repository and stack foundation](0002-foundation.md)
 - [0003: Authorization proposal](0003-authorization.md)
+- [0004: Development runtime](0004-development-runtime.md)
 - [Template](template.md)

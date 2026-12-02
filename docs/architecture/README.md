@@ -2,7 +2,8 @@
 
 FileSync will be a self-hosted modular monolith. The server is authoritative for
 identity, policy, immutable history and resource heads; clients are untrusted.
-The only current Rust code is the server version-command skeleton.
+The current Rust scaffold has version, migration and status-server commands.
+Only public health/readiness routes exist; no identity or file APIs are present.
 
 ```mermaid
 flowchart LR
@@ -30,5 +31,6 @@ web client arrive only in their dependent milestones.
 - No symlink escape, mandatory cloud dependency, telemetry or external AI.
 
 [The handoff](../planning/FILESYNC_CODEX_HANDOFF.md) specifies the detailed model.
-Implement and test these invariants before claiming they hold. Initial API,
-threat-model, concurrency, storage and offline ADRs remain future foundation work.
+Implement and test these invariants before claiming they hold. API/development choices are recorded in ADR 0004. The authorization proposal is
+in [PR #71](https://github.com/koros/FileSync/pull/71), pending owner review.
+Concurrency, storage-durability and offline-release decisions remain future work.

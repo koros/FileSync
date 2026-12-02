@@ -4,12 +4,14 @@ An early-stage, self-hosted file synchronization project. File integrity,
 explicit authorization and recoverable revisions are the design priorities.
 
 **Status:** M0 foundation in progress. There is no usable file synchronization,
-authentication, HTTP server or deployment release yet. Do not use with real data.
+authentication or deployment release yet. The M0 status API is only a development scaffold. Do not use with real data.
 
 ## Development
 
 Install Rust through [rustup](https://rustup.rs/). The repository pins Rust
 1.100.1; rustup installs the requested toolchain when Cargo is invoked.
+Install the pinned Python tools and hooks from the
+[development guide](docs/engineering/development.md) before running contributor tests.
 
 ```sh
 cargo build --workspace --locked
@@ -17,7 +19,9 @@ cargo run --locked -p filesync-server -- --version
 python3 -m unittest discover -s tests/planning -v
 ```
 
-The skeleton only reports its version. No network listener is started.
+The binary also has an explicit development status server and migration runner.
+See [local stack setup](docs/operations/development-stack.md) and
+[API governance](docs/api/governance.md). There are no file or identity endpoints.
 
 ## Roadmap and design
 
@@ -36,4 +40,5 @@ outbound Internet access. These are requirements, not implemented guarantees.
 
 ## License
 
-[Apache License 2.0](LICENSE). See [NOTICE](NOTICE).
+[Apache License 2.0](LICENSE). See [NOTICE](NOTICE) and
+[third-party notices](THIRD_PARTY_NOTICES.md).

@@ -1,0 +1,96 @@
+openapi: 3.1.0
+info:
+  title: FileSync API
+  version: 0.0.0
+  description: Experimental M0 status API. File and identity endpoints are not implemented.
+servers:
+  - url: http://127.0.0.1:8080
+    description: Explicit loopback development only; TLS required for non-loopback deployments.
+security: []
+paths:
+  /api/v1/health:
+    get:
+      operationId: health
+      summary: Report process liveness without internal details
+      description: Public; no credentials, topology, filenames or dependency details returned. Maximum response 1 KiB.
+      x-permissions: []
+      x-rate-limit: Operator ingress rate limit; no expensive work performed.
+      responses:
+        '200':
+          description: Process is alive
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Health'
+              example:
+                status: ok
+  /api/v1/ready:
+    get:
+      operationId: readiness
+      summary: Report readiness without dependency details
+      description: Public; bounded database probe with a two-second timeout. Maximum response 1 KiB.
+      x-permissions: []
+      x-rate-limit: Operator ingress rate limit; database pool is bounded to five connections.
+      responses:
+        '200':
+          description: Dependencies are ready
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Readiness'
+              example:
+                status: ready
+        '503':
+          description: Temporarily unavailable; no internal details
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:unavailable
+                title: Service unavailable
+                status: 503
+                code: unavailable
+components:
+  schemas:
+    Health:
+      description: Public process liveness response.
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status:
+          type: string
+          const: ok
+          description: Process liveness indicator.
+    Readiness:
+      description: Public readiness response, with no dependency details.
+      type: object
+      additionalProperties: false
+      required: [status]
+      properties:
+        status:
+          type: string
+          const: ready
+          description: Readiness indicator.
+    Problem:
+      description: RFC 9457 problem details with a stable application code.
+      type: object
+      additionalProperties: false
+      required: [type, title, status, code]
+      properties:
+        type:
+          type: string
+          format: uri
+          description: Stable problem type URI.
+        title:
+          type: string
+          description: Generic public description without sensitive details.
+        status:
+          type: integer
+          minimum: 100
+          maximum: 599
+          description: HTTP status code.
+        code:
+          type: string
+          description: Stable application error code.
