@@ -1,0 +1,17 @@
+name: Feature proposal
+description: Propose a bounded outcome aligned with the dependency-ordered roadmap.
+labels: ["type:feature"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem and outcome
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope and acceptance criteria
+      description: Include dependencies, tests, security implications and non-goals.
+    validations:
+      required: true

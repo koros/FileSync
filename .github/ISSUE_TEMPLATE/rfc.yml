@@ -1,0 +1,18 @@
+name: Architecture or product RFC
+description: Discuss a significant decision before implementation.
+labels: ["type:spike", "decision-needed"]
+body:
+  - type: textarea
+    id: context
+    attributes:
+      label: Context and options
+      description: Explain trade-offs, alternatives and affected issues.
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Proposal and validation
+      description: Include trust boundaries, file integrity, compatibility, tests and ADR plan.
+    validations:
+      required: true
