@@ -1,0 +1,1610 @@
+{
+  "schema_version": 1,
+  "source": "docs/planning/FILESYNC_CODEX_HANDOFF.md",
+  "source_sha256": "9e6795b10d4a82575167f84b1cbd6e6f5674af133f89a47638e7d9577a4313e3",
+  "repository": "https://github.com/koros/FileSync",
+  "milestones": [
+    {
+      "title": "M0 — Open-source foundation",
+      "exit_criteria": "Governance/licensing decision, reproducible skeleton, local checks and actual CI, documented architecture and initial API governance.",
+      "state": "open"
+    },
+    {
+      "title": "M1 — Secure sync vertical slice",
+      "exit_criteria": "Real authenticated server/CLI; protected workspace/resources; chunk transfers and immutable compare-and-swap revisions; safe two-client demonstration.",
+      "state": "open"
+    },
+    {
+      "title": "M2 — Sharing, revisions and safe conflicts",
+      "exit_criteria": "Granular sharing and revocation, history/restore, manual conflicts, tombstones, negative security tests and fault recovery.",
+      "state": "open"
+    },
+    {
+      "title": "M3 — Web and self-hosted v0.1",
+      "exit_criteria": "Responsive core UI, private-network deploy/backup, offline-runtime tests, full v0.1 gates AT-01–16.",
+      "state": "open"
+    },
+    {
+      "title": "M4 — Resilient automatic sync v0.2",
+      "exit_criteria": "Watcher, change feed, selective sync, CDC, text merges, recovery/benchmarks and hardened operations.",
+      "state": "open"
+    },
+    {
+      "title": "M5 — Permission-aware AI v0.3",
+      "exit_criteria": "Opt-in AI gateway, local provider, scoped MCP/retrieval, reviewable proposals with authorization/adversarial tests.",
+      "state": "open"
+    },
+    {
+      "title": "M6 — Desktop workflows v0.3",
+      "exit_criteria": "Native desktop, tray, keychain, context controls, cross-platform builds and journeys.",
+      "state": "open"
+    },
+    {
+      "title": "M7 — Rich collaborative documents v0.4",
+      "exit_criteria": "Structured live editing, history snapshots, comments, office interoperability validated.",
+      "state": "open"
+    },
+    {
+      "title": "M8 — Data and enterprise platform",
+      "exit_criteria": "Sheets/analytics, extensibility, enterprise identity, optional advanced features with measured and security-reviewed gates.",
+      "state": "open"
+    }
+  ],
+  "labels": [
+    {
+      "name": "type:feature",
+      "description": "Type: feature",
+      "color": "005A9C"
+    },
+    {
+      "name": "type:bug",
+      "description": "Type: bug",
+      "color": "005A9C"
+    },
+    {
+      "name": "type:docs",
+      "description": "Type: docs",
+      "color": "005A9C"
+    },
+    {
+      "name": "type:chore",
+      "description": "Type: chore",
+      "color": "005A9C"
+    },
+    {
+      "name": "type:spike",
+      "description": "Type: spike",
+      "color": "005A9C"
+    },
+    {
+      "name": "type:security",
+      "description": "Type: security",
+      "color": "005A9C"
+    },
+    {
+      "name": "priority:P0",
+      "description": "Blocks current release/security",
+      "color": "8B4513"
+    },
+    {
+      "name": "priority:P1",
+      "description": "Required or important",
+      "color": "8B4513"
+    },
+    {
+      "name": "priority:P2",
+      "description": "Future/nice-to-have",
+      "color": "8B4513"
+    },
+    {
+      "name": "area:foundation",
+      "description": "Area: foundation",
+      "color": "006B54"
+    },
+    {
+      "name": "area:auth",
+      "description": "Area: auth",
+      "color": "006B54"
+    },
+    {
+      "name": "area:authz",
+      "description": "Area: authz",
+      "color": "006B54"
+    },
+    {
+      "name": "area:storage",
+      "description": "Area: storage",
+      "color": "006B54"
+    },
+    {
+      "name": "area:sync",
+      "description": "Area: sync",
+      "color": "006B54"
+    },
+    {
+      "name": "area:versioning",
+      "description": "Area: versioning",
+      "color": "006B54"
+    },
+    {
+      "name": "area:api",
+      "description": "Area: api",
+      "color": "006B54"
+    },
+    {
+      "name": "area:cli",
+      "description": "Area: cli",
+      "color": "006B54"
+    },
+    {
+      "name": "area:web",
+      "description": "Area: web",
+      "color": "006B54"
+    },
+    {
+      "name": "area:testing",
+      "description": "Area: testing",
+      "color": "006B54"
+    },
+    {
+      "name": "area:deploy",
+      "description": "Area: deploy",
+      "color": "006B54"
+    },
+    {
+      "name": "area:ai",
+      "description": "Area: ai",
+      "color": "006B54"
+    },
+    {
+      "name": "area:desktop",
+      "description": "Area: desktop",
+      "color": "006B54"
+    },
+    {
+      "name": "area:editor",
+      "description": "Area: editor",
+      "color": "006B54"
+    },
+    {
+      "name": "area:data",
+      "description": "Area: data",
+      "color": "006B54"
+    },
+    {
+      "name": "area:governance",
+      "description": "Area: governance",
+      "color": "006B54"
+    },
+    {
+      "name": "blocked",
+      "description": "Waiting for a dependency or external blocker",
+      "color": "595959"
+    },
+    {
+      "name": "decision-needed",
+      "description": "Requires an explicit product or architecture decision",
+      "color": "595959"
+    },
+    {
+      "name": "good first issue",
+      "description": "Suitable for a first contribution",
+      "color": "595959"
+    },
+    {
+      "name": "help wanted",
+      "description": "Maintainer welcomes contributor assistance",
+      "color": "595959"
+    }
+  ],
+  "issues": [
+    {
+      "id": "FS-001",
+      "title": "[FS-001] Resolve open-source license and governance",
+      "milestone": "M0 — Open-source foundation",
+      "labels": [
+        "priority:P0",
+        "area:governance",
+        "type:chore",
+        "decision-needed",
+        "blocked"
+      ],
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Owner selects OSI license",
+        "official license, notices, governance and contribution policy added",
+        "ADR records decision"
+      ],
+      "body": "<!-- filesync-plan-id: FS-001 -->\n\n## Problem and outcome\n\nResolve open-source license and governance.\n\n## Scope\n\nDeliver the criteria below within M0 — Open-source foundation. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nNone beyond verified repository access.\n\n## Acceptance criteria\n\n- [ ] Owner selects OSI license\n- [ ] official license, notices, governance and contribution policy added\n- [ ] ADR records decision\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-002",
+      "title": "[FS-002] Establish repository and architecture baseline",
+      "milestone": "M0 — Open-source foundation",
+      "labels": [
+        "priority:P0",
+        "area:foundation",
+        "type:chore"
+      ],
+      "depends_on": [],
+      "acceptance_criteria": [
+        "Real repo inspected",
+        "minimal Cargo workspace, pinned toolchain, architecture docs and AGENTS.md",
+        "clean locked build succeeds"
+      ],
+      "body": "<!-- filesync-plan-id: FS-002 -->\n\n## Problem and outcome\n\nEstablish repository and architecture baseline.\n\n## Scope\n\nDeliver the criteria below within M0 — Open-source foundation. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nNone beyond verified repository access.\n\n## Acceptance criteria\n\n- [ ] Real repo inspected\n- [ ] minimal Cargo workspace, pinned toolchain, architecture docs and AGENTS.md\n- [ ] clean locked build succeeds\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-003",
+      "title": "[FS-003] Configure local hooks and developer check commands",
+      "milestone": "M0 — Open-source foundation",
+      "labels": [
+        "priority:P0",
+        "area:foundation",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-002"
+      ],
+      "acceptance_criteria": [
+        "Pinned hooks installed via documented command",
+        "formatting, lint, secrets and config checks catch failing fixtures",
+        "CI can run equivalent checks"
+      ],
+      "body": "<!-- filesync-plan-id: FS-003 -->\n\n## Problem and outcome\n\nConfigure local hooks and developer check commands.\n\n## Scope\n\nDeliver the criteria below within M0 — Open-source foundation. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-002\n\n## Acceptance criteria\n\n- [ ] Pinned hooks installed via documented command\n- [ ] formatting, lint, secrets and config checks catch failing fixtures\n- [ ] CI can run equivalent checks\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-004",
+      "title": "[FS-004] Create GitHub Actions CI and protection strategy",
+      "milestone": "M0 — Open-source foundation",
+      "labels": [
+        "priority:P0",
+        "area:testing",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-002",
+        "FS-003"
+      ],
+      "acceptance_criteria": [
+        "PR and main builds run actual checks",
+        "SHA-pinned actions, minimal permissions",
+        "platform matrix",
+        "required checks configured or limitation documented"
+      ],
+      "body": "<!-- filesync-plan-id: FS-004 -->\n\n## Problem and outcome\n\nCreate GitHub Actions CI and protection strategy.\n\n## Scope\n\nDeliver the criteria below within M0 — Open-source foundation. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-002, FS-003\n\n## Acceptance criteria\n\n- [ ] PR and main builds run actual checks\n- [ ] SHA-pinned actions, minimal permissions\n- [ ] platform matrix\n- [ ] required checks configured or limitation documented\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-005",
+      "title": "[FS-005] Reproducible development stack and migrations",
+      "milestone": "M0 — Open-source foundation",
+      "labels": [
+        "priority:P0",
+        "area:deploy",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-002"
+      ],
+      "acceptance_criteria": [
+        "Compose starts PostgreSQL and server skeleton",
+        "health checks, volumes, no default secrets",
+        "empty DB migration integration test passes"
+      ],
+      "body": "<!-- filesync-plan-id: FS-005 -->\n\n## Problem and outcome\n\nReproducible development stack and migrations.\n\n## Scope\n\nDeliver the criteria below within M0 — Open-source foundation. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-002\n\n## Acceptance criteria\n\n- [ ] Compose starts PostgreSQL and server skeleton\n- [ ] health checks, volumes, no default secrets\n- [ ] empty DB migration integration test passes\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-006",
+      "title": "[FS-006] Establish API contract and compatibility policy",
+      "milestone": "M0 — Open-source foundation",
+      "labels": [
+        "priority:P0",
+        "area:api",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-002"
+      ],
+      "acceptance_criteria": [
+        "OpenAPI baseline and versioning/errors conventions",
+        "lint, schema drift and compatibility checks run in CI",
+        "example endpoint contract test"
+      ],
+      "body": "<!-- filesync-plan-id: FS-006 -->\n\n## Problem and outcome\n\nEstablish API contract and compatibility policy.\n\n## Scope\n\nDeliver the criteria below within M0 — Open-source foundation. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-002\n\n## Acceptance criteria\n\n- [ ] OpenAPI baseline and versioning/errors conventions\n- [ ] lint, schema drift and compatibility checks run in CI\n- [ ] example endpoint contract test\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-007",
+      "title": "[FS-007] Document threat model and authorization specification",
+      "milestone": "M0 — Open-source foundation",
+      "labels": [
+        "priority:P0",
+        "area:authz",
+        "type:security"
+      ],
+      "depends_on": [
+        "FS-002"
+      ],
+      "acceptance_criteria": [
+        "Action/role matrix, deny-by-default and inheritance rules",
+        "revocation, delegation, hash-oracle, AI and filesystem threats covered",
+        "owner-reviewed ADR"
+      ],
+      "body": "<!-- filesync-plan-id: FS-007 -->\n\n## Problem and outcome\n\nDocument threat model and authorization specification.\n\n## Scope\n\nDeliver the criteria below within M0 — Open-source foundation. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-002\n\n## Acceptance criteria\n\n- [ ] Action/role matrix, deny-by-default and inheritance rules\n- [ ] revocation, delegation, hash-oracle, AI and filesystem threats covered\n- [ ] owner-reviewed ADR\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-008",
+      "title": "[FS-008] Establish coverage, fixture and E2E test harness",
+      "milestone": "M0 — Open-source foundation",
+      "labels": [
+        "priority:P0",
+        "area:testing",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-004",
+        "FS-005"
+      ],
+      "acceptance_criteria": [
+        "Isolated temp roots/DB, coverage gates, deterministic fixtures",
+        "CI publishes reports",
+        "runnable integration smoke test"
+      ],
+      "body": "<!-- filesync-plan-id: FS-008 -->\n\n## Problem and outcome\n\nEstablish coverage, fixture and E2E test harness.\n\n## Scope\n\nDeliver the criteria below within M0 — Open-source foundation. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-004, FS-005\n\n## Acceptance criteria\n\n- [ ] Isolated temp roots/DB, coverage gates, deterministic fixtures\n- [ ] CI publishes reports\n- [ ] runnable integration smoke test\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-009",
+      "title": "[FS-009] Add issue templates, PR checklist, backlog reconciliation",
+      "milestone": "M0 — Open-source foundation",
+      "labels": [
+        "priority:P1",
+        "area:governance",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-001",
+        "FS-002"
+      ],
+      "acceptance_criteria": [
+        "Seed manifest and idempotent dry-run/apply scripts",
+        "stable mapping, template links, tested repeat run produces no duplicates"
+      ],
+      "body": "<!-- filesync-plan-id: FS-009 -->\n\n## Problem and outcome\n\nAdd issue templates, PR checklist, backlog reconciliation.\n\n## Scope\n\nDeliver the criteria below within M0 — Open-source foundation. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-001, FS-002\n\n## Acceptance criteria\n\n- [ ] Seed manifest and idempotent dry-run/apply scripts\n- [ ] stable mapping, template links, tested repeat run produces no duplicates\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-010",
+      "title": "[FS-010] Implement operator bootstrap and revocable sessions",
+      "milestone": "M1 — Secure sync vertical slice",
+      "labels": [
+        "priority:P0",
+        "area:auth",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-005",
+        "FS-007"
+      ],
+      "acceptance_criteria": [
+        "No default credentials or open registration",
+        "password hashing, login/session/logout tests, rate limits",
+        "token not logged"
+      ],
+      "body": "<!-- filesync-plan-id: FS-010 -->\n\n## Problem and outcome\n\nImplement operator bootstrap and revocable sessions.\n\n## Scope\n\nDeliver the criteria below within M1 — Secure sync vertical slice. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-005, FS-007\n\n## Acceptance criteria\n\n- [ ] No default credentials or open registration\n- [ ] password hashing, login/session/logout tests, rate limits\n- [ ] token not logged\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-011",
+      "title": "[FS-011] Implement tenant, workspace, resource and minimal policy model",
+      "milestone": "M1 — Secure sync vertical slice",
+      "labels": [
+        "priority:P0",
+        "area:authz",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-005",
+        "FS-007",
+        "FS-010"
+      ],
+      "acceptance_criteria": [
+        "Stable IDs and DB constraints",
+        "tenant/owner explicit grants, default deny",
+        "action catalog incl. AI/service principals",
+        "cross-tenant negative tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-011 -->\n\n## Problem and outcome\n\nImplement tenant, workspace, resource and minimal policy model.\n\n## Scope\n\nDeliver the criteria below within M1 — Secure sync vertical slice. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-005, FS-007, FS-010\n\n## Acceptance criteria\n\n- [ ] Stable IDs and DB constraints\n- [ ] tenant/owner explicit grants, default deny\n- [ ] action catalog incl. AI/service principals\n- [ ] cross-tenant negative tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-012",
+      "title": "[FS-012] Enforce authorization at API and storage boundaries",
+      "milestone": "M1 — Secure sync vertical slice",
+      "labels": [
+        "priority:P0",
+        "area:authz",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-006",
+        "FS-011"
+      ],
+      "acceptance_criteria": [
+        "All protected baseline routes use common evaluator",
+        "unauthorized IDs and hashes cannot reveal metadata or content",
+        "permission matrix tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-012 -->\n\n## Problem and outcome\n\nEnforce authorization at API and storage boundaries.\n\n## Scope\n\nDeliver the criteria below within M1 — Secure sync vertical slice. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-006, FS-011\n\n## Acceptance criteria\n\n- [ ] All protected baseline routes use common evaluator\n- [ ] unauthorized IDs and hashes cannot reveal metadata or content\n- [ ] permission matrix tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-013",
+      "title": "[FS-013] Implement versioned chunk and manifest primitives",
+      "milestone": "M1 — Secure sync vertical slice",
+      "labels": [
+        "priority:P0",
+        "area:storage",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-002",
+        "FS-007"
+      ],
+      "acceptance_criteria": [
+        "SHA-256/1 MiB baseline, deterministic validation",
+        "empty, repeated, malformed and large manifest fixtures",
+        "property tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-013 -->\n\n## Problem and outcome\n\nImplement versioned chunk and manifest primitives.\n\n## Scope\n\nDeliver the criteria below within M1 — Secure sync vertical slice. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-002, FS-007\n\n## Acceptance criteria\n\n- [ ] SHA-256/1 MiB baseline, deterministic validation\n- [ ] empty, repeated, malformed and large manifest fixtures\n- [ ] property tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-014",
+      "title": "[FS-014] Durable private filesystem blob adapter",
+      "milestone": "M1 — Secure sync vertical slice",
+      "labels": [
+        "priority:P0",
+        "area:storage",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-005",
+        "FS-013"
+      ],
+      "acceptance_criteria": [
+        "Streaming bounded writes, hash verification, atomic finalization",
+        "corrupt/partial writes and crash tests",
+        "private scoped retrieval"
+      ],
+      "body": "<!-- filesync-plan-id: FS-014 -->\n\n## Problem and outcome\n\nDurable private filesystem blob adapter.\n\n## Scope\n\nDeliver the criteria below within M1 — Secure sync vertical slice. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-005, FS-013\n\n## Acceptance criteria\n\n- [ ] Streaming bounded writes, hash verification, atomic finalization\n- [ ] corrupt/partial writes and crash tests\n- [ ] private scoped retrieval\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-015",
+      "title": "[FS-015] Implement scoped resumable upload negotiation",
+      "milestone": "M1 — Secure sync vertical slice",
+      "labels": [
+        "priority:P0",
+        "area:api",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-012",
+        "FS-013",
+        "FS-014"
+      ],
+      "acceptance_criteria": [
+        "Sessions tied to resource/principal/base",
+        "safe missing-chunk negotiation",
+        "no cross-resource existence oracle",
+        "expiration and idempotent uploads"
+      ],
+      "body": "<!-- filesync-plan-id: FS-015 -->\n\n## Problem and outcome\n\nImplement scoped resumable upload negotiation.\n\n## Scope\n\nDeliver the criteria below within M1 — Secure sync vertical slice. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-012, FS-013, FS-014\n\n## Acceptance criteria\n\n- [ ] Sessions tied to resource/principal/base\n- [ ] safe missing-chunk negotiation\n- [ ] no cross-resource existence oracle\n- [ ] expiration and idempotent uploads\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-016",
+      "title": "[FS-016] Commit immutable revisions with optimistic concurrency",
+      "milestone": "M1 — Secure sync vertical slice",
+      "labels": [
+        "priority:P0",
+        "area:versioning",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-011",
+        "FS-015"
+      ],
+      "acceptance_criteria": [
+        "Durable blobs before atomic head update",
+        "authorization rechecked",
+        "repeated idempotency key safe",
+        "concurrent pushes preserve authorized candidate without overwrite"
+      ],
+      "body": "<!-- filesync-plan-id: FS-016 -->\n\n## Problem and outcome\n\nCommit immutable revisions with optimistic concurrency.\n\n## Scope\n\nDeliver the criteria below within M1 — Secure sync vertical slice. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-011, FS-015\n\n## Acceptance criteria\n\n- [ ] Durable blobs before atomic head update\n- [ ] authorization rechecked\n- [ ] repeated idempotency key safe\n- [ ] concurrent pushes preserve authorized candidate without overwrite\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-017",
+      "title": "[FS-017] Implement current manifests and authorized download",
+      "milestone": "M1 — Secure sync vertical slice",
+      "labels": [
+        "priority:P0",
+        "area:api",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-012",
+        "FS-016"
+      ],
+      "acceptance_criteria": [
+        "Contextual revision/chunk auth on every request",
+        "streaming limits",
+        "correct byte reconstruction and denial tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-017 -->\n\n## Problem and outcome\n\nImplement current manifests and authorized download.\n\n## Scope\n\nDeliver the criteria below within M1 — Secure sync vertical slice. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-012, FS-016\n\n## Acceptance criteria\n\n- [ ] Contextual revision/chunk auth on every request\n- [ ] streaming limits\n- [ ] correct byte reconstruction and denial tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-018",
+      "title": "[FS-018] Implement CLI identity and local workspace index",
+      "milestone": "M1 — Secure sync vertical slice",
+      "labels": [
+        "priority:P0",
+        "area:cli",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-010",
+        "FS-011"
+      ],
+      "acceptance_criteria": [
+        "Login/whoami/init/logout, protected credential storage, SQLite state and ignored control files",
+        "noninteractive test setup"
+      ],
+      "body": "<!-- filesync-plan-id: FS-018 -->\n\n## Problem and outcome\n\nImplement CLI identity and local workspace index.\n\n## Scope\n\nDeliver the criteria below within M1 — Secure sync vertical slice. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-010, FS-011\n\n## Acceptance criteria\n\n- [ ] Login/whoami/init/logout, protected credential storage, SQLite state and ignored control files\n- [ ] noninteractive test setup\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-019",
+      "title": "[FS-019] Implement scanner, safe paths and push planner",
+      "milestone": "M1 — Secure sync vertical slice",
+      "labels": [
+        "priority:P0",
+        "area:sync",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-013",
+        "FS-018"
+      ],
+      "acceptance_criteria": [
+        "Detect changed files/hash, skip symlinks, enforce safe roots and aliases",
+        "ignores tested",
+        "incomplete scans never cause deletion"
+      ],
+      "body": "<!-- filesync-plan-id: FS-019 -->\n\n## Problem and outcome\n\nImplement scanner, safe paths and push planner.\n\n## Scope\n\nDeliver the criteria below within M1 — Secure sync vertical slice. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-013, FS-018\n\n## Acceptance criteria\n\n- [ ] Detect changed files/hash, skip symlinks, enforce safe roots and aliases\n- [ ] ignores tested\n- [ ] incomplete scans never cause deletion\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-020",
+      "title": "[FS-020] Implement manual push/pull/clone and status",
+      "milestone": "M1 — Secure sync vertical slice",
+      "labels": [
+        "priority:P0",
+        "area:cli",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-016",
+        "FS-017",
+        "FS-019"
+      ],
+      "acceptance_criteria": [
+        "Two-directory sync",
+        "local atomic reconstruction, hash verification, dirty-file conflict preservation",
+        "dry-run and no-op status"
+      ],
+      "body": "<!-- filesync-plan-id: FS-020 -->\n\n## Problem and outcome\n\nImplement manual push/pull/clone and status.\n\n## Scope\n\nDeliver the criteria below within M1 — Secure sync vertical slice. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-016, FS-017, FS-019\n\n## Acceptance criteria\n\n- [ ] Two-directory sync\n- [ ] local atomic reconstruction, hash verification, dirty-file conflict preservation\n- [ ] dry-run and no-op status\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-021",
+      "title": "[FS-021] Demonstrate secure incremental sync",
+      "milestone": "M1 — Secure sync vertical slice",
+      "labels": [
+        "priority:P0",
+        "area:testing",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-008",
+        "FS-020"
+      ],
+      "acceptance_criteria": [
+        "AT-01–03, 06, 08–10 relevant slice demonstrated",
+        "record actual missing bytes, repeatable E2E from clean stack",
+        "no fabricated results"
+      ],
+      "body": "<!-- filesync-plan-id: FS-021 -->\n\n## Problem and outcome\n\nDemonstrate secure incremental sync.\n\n## Scope\n\nDeliver the criteria below within M1 — Secure sync vertical slice. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-008, FS-020\n\n## Acceptance criteria\n\n- [ ] AT-01–03, 06, 08–10 relevant slice demonstrated\n- [ ] record actual missing bytes, repeatable E2E from clean stack\n- [ ] no fabricated results\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-022",
+      "title": "[FS-022] Implement granular self-only sharing and groups",
+      "milestone": "M2 — Sharing, revisions and safe conflicts",
+      "labels": [
+        "priority:P0",
+        "area:authz",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-011",
+        "FS-012"
+      ],
+      "acceptance_criteria": [
+        "Grant/revoke and delegation endpoints",
+        "no inherited access",
+        "direct file Shared view semantics",
+        "groups and deny precedence tested"
+      ],
+      "body": "<!-- filesync-plan-id: FS-022 -->\n\n## Problem and outcome\n\nImplement granular self-only sharing and groups.\n\n## Scope\n\nDeliver the criteria below within M2 — Sharing, revisions and safe conflicts. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-011, FS-012\n\n## Acceptance criteria\n\n- [ ] Grant/revoke and delegation endpoints\n- [ ] no inherited access\n- [ ] direct file Shared view semantics\n- [ ] groups and deny precedence tested\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-023",
+      "title": "[FS-023] Implement explicit existing-child/subtree sharing",
+      "milestone": "M2 — Sharing, revisions and safe conflicts",
+      "labels": [
+        "priority:P0",
+        "area:authz",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-022"
+      ],
+      "acceptance_criteria": [
+        "Scope preview and explicit ID-set grants",
+        "existing-only not future",
+        "hidden and unauthorized resources excluded",
+        "move and restore cannot silently widen access"
+      ],
+      "body": "<!-- filesync-plan-id: FS-023 -->\n\n## Problem and outcome\n\nImplement explicit existing-child/subtree sharing.\n\n## Scope\n\nDeliver the criteria below within M2 — Sharing, revisions and safe conflicts. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-022\n\n## Acceptance criteria\n\n- [ ] Scope preview and explicit ID-set grants\n- [ ] existing-only not future\n- [ ] hidden and unauthorized resources excluded\n- [ ] move and restore cannot silently widen access\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-024",
+      "title": "[FS-024] Implement future-child opt-in policy",
+      "milestone": "M2 — Sharing, revisions and safe conflicts",
+      "labels": [
+        "priority:P1",
+        "area:authz",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-023"
+      ],
+      "acceptance_criteria": [
+        "Explicit bounded depth/kind/new-child flags",
+        "new vs moved-in tracked",
+        "preview",
+        "negative tests and revocation race",
+        "defer if safety semantics unresolved"
+      ],
+      "body": "<!-- filesync-plan-id: FS-024 -->\n\n## Problem and outcome\n\nImplement future-child opt-in policy.\n\n## Scope\n\nDeliver the criteria below within M2 — Sharing, revisions and safe conflicts. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-023\n\n## Acceptance criteria\n\n- [ ] Explicit bounded depth/kind/new-child flags\n- [ ] new vs moved-in tracked\n- [ ] preview\n- [ ] negative tests and revocation race\n- [ ] defer if safety semantics unresolved\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-025",
+      "title": "[FS-025] Harden revocation, mutation races and audit",
+      "milestone": "M2 — Sharing, revisions and safe conflicts",
+      "labels": [
+        "priority:P0",
+        "area:authz",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-016",
+        "FS-022"
+      ],
+      "acceptance_criteria": [
+        "Revocation during upload/download boundary, policy-version checks, safe logging, tenant-negative audit access, AT-05/11/15"
+      ],
+      "body": "<!-- filesync-plan-id: FS-025 -->\n\n## Problem and outcome\n\nHarden revocation, mutation races and audit.\n\n## Scope\n\nDeliver the criteria below within M2 — Sharing, revisions and safe conflicts. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-016, FS-022\n\n## Acceptance criteria\n\n- [ ] Revocation during upload/download boundary, policy-version checks, safe logging, tenant-negative audit access, AT-05/11/15\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-026",
+      "title": "[FS-026] Implement history and restoration",
+      "milestone": "M2 — Sharing, revisions and safe conflicts",
+      "labels": [
+        "priority:P0",
+        "area:versioning",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-016",
+        "FS-017",
+        "FS-022"
+      ],
+      "acceptance_criteria": [
+        "Permission-filtered list/read",
+        "restore creates new revision",
+        "no history leakage",
+        "AT-07"
+      ],
+      "body": "<!-- filesync-plan-id: FS-026 -->\n\n## Problem and outcome\n\nImplement history and restoration.\n\n## Scope\n\nDeliver the criteria below within M2 — Sharing, revisions and safe conflicts. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-016, FS-017, FS-022\n\n## Acceptance criteria\n\n- [ ] Permission-filtered list/read\n- [ ] restore creates new revision\n- [ ] no history leakage\n- [ ] AT-07\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-027",
+      "title": "[FS-027] Implement conflict records and explicit resolution",
+      "milestone": "M2 — Sharing, revisions and safe conflicts",
+      "labels": [
+        "priority:P0",
+        "area:versioning",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-016",
+        "FS-020",
+        "FS-022"
+      ],
+      "acceptance_criteria": [
+        "CLI list/ours/theirs/keep-both/user-merged",
+        "both versions recoverable",
+        "stale resolution rejected",
+        "binary and edit/edit tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-027 -->\n\n## Problem and outcome\n\nImplement conflict records and explicit resolution.\n\n## Scope\n\nDeliver the criteria below within M2 — Sharing, revisions and safe conflicts. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-016, FS-020, FS-022\n\n## Acceptance criteria\n\n- [ ] CLI list/ours/theirs/keep-both/user-merged\n- [ ] both versions recoverable\n- [ ] stale resolution rejected\n- [ ] binary and edit/edit tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-028",
+      "title": "[FS-028] Stable rename/move, tombstones and recoverable delete",
+      "milestone": "M2 — Sharing, revisions and safe conflicts",
+      "labels": [
+        "priority:P0",
+        "area:sync",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-023",
+        "FS-026",
+        "FS-027"
+      ],
+      "acceptance_criteria": [
+        "No path identity loss or implicit disclosure",
+        "explicit delete/restore",
+        "edit/delete conflict",
+        "revocation not deletion",
+        "AT-12"
+      ],
+      "body": "<!-- filesync-plan-id: FS-028 -->\n\n## Problem and outcome\n\nStable rename/move, tombstones and recoverable delete.\n\n## Scope\n\nDeliver the criteria below within M2 — Sharing, revisions and safe conflicts. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-023, FS-026, FS-027\n\n## Acceptance criteria\n\n- [ ] No path identity loss or implicit disclosure\n- [ ] explicit delete/restore\n- [ ] edit/delete conflict\n- [ ] revocation not deletion\n- [ ] AT-12\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-029",
+      "title": "[FS-029] Durable client journal and interrupted-operation recovery",
+      "milestone": "M2 — Sharing, revisions and safe conflicts",
+      "labels": [
+        "priority:P0",
+        "area:sync",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-020",
+        "FS-027"
+      ],
+      "acceptance_criteria": [
+        "Crash before/after file install and acknowledgement",
+        "deterministic reconciliation",
+        "dirty content never lost",
+        "AT-08–10"
+      ],
+      "body": "<!-- filesync-plan-id: FS-029 -->\n\n## Problem and outcome\n\nDurable client journal and interrupted-operation recovery.\n\n## Scope\n\nDeliver the criteria below within M2 — Sharing, revisions and safe conflicts. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-020, FS-027\n\n## Acceptance criteria\n\n- [ ] Crash before/after file install and acknowledgement\n- [ ] deterministic reconciliation\n- [ ] dirty content never lost\n- [ ] AT-08–10\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-030",
+      "title": "[FS-030] Complete permission/conflict security regression suite",
+      "milestone": "M2 — Sharing, revisions and safe conflicts",
+      "labels": [
+        "priority:P0",
+        "area:testing",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-023",
+        "FS-025",
+        "FS-026",
+        "FS-027",
+        "FS-028",
+        "FS-029"
+      ],
+      "acceptance_criteria": [
+        "AT-04–12 and 15 CLI/server evidence (name search evaluated in M3)",
+        "cross-tenant, path traversal, malformed manifest and unauthorized ID probes",
+        "documented residual risks"
+      ],
+      "body": "<!-- filesync-plan-id: FS-030 -->\n\n## Problem and outcome\n\nComplete permission/conflict security regression suite.\n\n## Scope\n\nDeliver the criteria below within M2 — Sharing, revisions and safe conflicts. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-023, FS-025, FS-026, FS-027, FS-028, FS-029\n\n## Acceptance criteria\n\n- [ ] AT-04–12 and 15 CLI/server evidence (name search evaluated in M3)\n- [ ] cross-tenant, path traversal, malformed manifest and unauthorized ID probes\n- [ ] documented residual risks\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-031",
+      "title": "[FS-031] Build responsive authenticated web shell",
+      "milestone": "M3 — Web and self-hosted v0.1",
+      "labels": [
+        "priority:P0",
+        "area:web",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-006",
+        "FS-010",
+        "FS-012"
+      ],
+      "acceptance_criteria": [
+        "Accessible login, sessions/CSRF, service-generated client, offline-served assets, mobile/desktop routes and test setup"
+      ],
+      "body": "<!-- filesync-plan-id: FS-031 -->\n\n## Problem and outcome\n\nBuild responsive authenticated web shell.\n\n## Scope\n\nDeliver the criteria below within M3 — Web and self-hosted v0.1. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-006, FS-010, FS-012\n\n## Acceptance criteria\n\n- [ ] Accessible login, sessions/CSRF, service-generated client, offline-served assets, mobile/desktop routes and test setup\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-032",
+      "title": "[FS-032] Build protected file browser and uploads/downloads",
+      "milestone": "M3 — Web and self-hosted v0.1",
+      "labels": [
+        "priority:P0",
+        "area:web",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-020",
+        "FS-031"
+      ],
+      "acceptance_criteria": [
+        "Authorized browsing, search by name, Shared view, upload/download via canonical revision protocol",
+        "loading/error UX and E2E"
+      ],
+      "body": "<!-- filesync-plan-id: FS-032 -->\n\n## Problem and outcome\n\nBuild protected file browser and uploads/downloads.\n\n## Scope\n\nDeliver the criteria below within M3 — Web and self-hosted v0.1. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-020, FS-031\n\n## Acceptance criteria\n\n- [ ] Authorized browsing, search by name, Shared view, upload/download via canonical revision protocol\n- [ ] loading/error UX and E2E\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-033",
+      "title": "[FS-033] Build permission management experience",
+      "milestone": "M3 — Web and self-hosted v0.1",
+      "labels": [
+        "priority:P0",
+        "area:web",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-023",
+        "FS-031"
+      ],
+      "acceptance_criteria": [
+        "Self-only default, preview existing/future scopes actually available, grant/revoke and effective access",
+        "no hidden-resource leaks",
+        "E2E"
+      ],
+      "body": "<!-- filesync-plan-id: FS-033 -->\n\n## Problem and outcome\n\nBuild permission management experience.\n\n## Scope\n\nDeliver the criteria below within M3 — Web and self-hosted v0.1. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-023, FS-031\n\n## Acceptance criteria\n\n- [ ] Self-only default, preview existing/future scopes actually available, grant/revoke and effective access\n- [ ] no hidden-resource leaks\n- [ ] E2E\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-034",
+      "title": "[FS-034] Build revision, conflict and trash UI",
+      "milestone": "M3 — Web and self-hosted v0.1",
+      "labels": [
+        "priority:P0",
+        "area:web",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-026",
+        "FS-027",
+        "FS-028",
+        "FS-032"
+      ],
+      "acceptance_criteria": [
+        "History/restore, candidate comparison and explicit safe resolution",
+        "trash recovery",
+        "accessibility and E2E"
+      ],
+      "body": "<!-- filesync-plan-id: FS-034 -->\n\n## Problem and outcome\n\nBuild revision, conflict and trash UI.\n\n## Scope\n\nDeliver the criteria below within M3 — Web and self-hosted v0.1. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-026, FS-027, FS-028, FS-032\n\n## Acceptance criteria\n\n- [ ] History/restore, candidate comparison and explicit safe resolution\n- [ ] trash recovery\n- [ ] accessibility and E2E\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-035",
+      "title": "[FS-035] Harden internal-network and offline deployment",
+      "milestone": "M3 — Web and self-hosted v0.1",
+      "labels": [
+        "priority:P0",
+        "area:deploy",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-005",
+        "FS-031"
+      ],
+      "acceptance_criteria": [
+        "Non-root containers, persistent volumes, TLS/private CA guide, local assets/no telemetry",
+        "egress-denied runtime exercise"
+      ],
+      "body": "<!-- filesync-plan-id: FS-035 -->\n\n## Problem and outcome\n\nHarden internal-network and offline deployment.\n\n## Scope\n\nDeliver the criteria below within M3 — Web and self-hosted v0.1. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-005, FS-031\n\n## Acceptance criteria\n\n- [ ] Non-root containers, persistent volumes, TLS/private CA guide, local assets/no telemetry\n- [ ] egress-denied runtime exercise\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-036",
+      "title": "[FS-036] Backup, restore and upgrade documentation",
+      "milestone": "M3 — Web and self-hosted v0.1",
+      "labels": [
+        "priority:P0",
+        "area:deploy",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-016",
+        "FS-028",
+        "FS-035"
+      ],
+      "acceptance_criteria": [
+        "Restore DB+blobs into clean stack",
+        "revisions and ACL verified",
+        "documented keys and recovery",
+        "upgrade migration smoke test"
+      ],
+      "body": "<!-- filesync-plan-id: FS-036 -->\n\n## Problem and outcome\n\nBackup, restore and upgrade documentation.\n\n## Scope\n\nDeliver the criteria below within M3 — Web and self-hosted v0.1. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-016, FS-028, FS-035\n\n## Acceptance criteria\n\n- [ ] Restore DB+blobs into clean stack\n- [ ] revisions and ACL verified\n- [ ] documented keys and recovery\n- [ ] upgrade migration smoke test\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-037",
+      "title": "[FS-037] Implement/test optional S3-compatible adapter",
+      "milestone": "M3 — Web and self-hosted v0.1",
+      "labels": [
+        "priority:P1",
+        "area:storage",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-014"
+      ],
+      "acceptance_criteria": [
+        "Same storage contract tests, private objects and locally hosted S3-compatible test",
+        "no mandatory cloud dependency"
+      ],
+      "body": "<!-- filesync-plan-id: FS-037 -->\n\n## Problem and outcome\n\nImplement/test optional S3-compatible adapter.\n\n## Scope\n\nDeliver the criteria below within M3 — Web and self-hosted v0.1. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-014\n\n## Acceptance criteria\n\n- [ ] Same storage contract tests, private objects and locally hosted S3-compatible test\n- [ ] no mandatory cloud dependency\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-038",
+      "title": "[FS-038] Run v0.1 release gates and package artifacts",
+      "milestone": "M3 — Web and self-hosted v0.1",
+      "labels": [
+        "priority:P0",
+        "area:testing",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-001",
+        "FS-030",
+        "FS-032",
+        "FS-033",
+        "FS-034",
+        "FS-035",
+        "FS-036"
+      ],
+      "acceptance_criteria": [
+        "All AT-01–16 pass with evidence",
+        "clean install, coverage gates, binary/image hashes, SBOM, limitations and approved license",
+        "release tag after review"
+      ],
+      "body": "<!-- filesync-plan-id: FS-038 -->\n\n## Problem and outcome\n\nRun v0.1 release gates and package artifacts.\n\n## Scope\n\nDeliver the criteria below within M3 — Web and self-hosted v0.1. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-001, FS-030, FS-032, FS-033, FS-034, FS-035, FS-036\n\n## Acceptance criteria\n\n- [ ] All AT-01–16 pass with evidence\n- [ ] clean install, coverage gates, binary/image hashes, SBOM, limitations and approved license\n- [ ] release tag after review\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-039",
+      "title": "[FS-039] Permission-filtered change feed and reconciliation",
+      "milestone": "M4 — Resilient automatic sync v0.2",
+      "labels": [
+        "priority:P1",
+        "area:sync",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-030"
+      ],
+      "acceptance_criteria": [
+        "Scoped opaque cursors, permission changes distinguish revocation from tombstone",
+        "cursor reset and missed-event tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-039 -->\n\n## Problem and outcome\n\nPermission-filtered change feed and reconciliation.\n\n## Scope\n\nDeliver the criteria below within M4 — Resilient automatic sync v0.2. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-030\n\n## Acceptance criteria\n\n- [ ] Scoped opaque cursors, permission changes distinguish revocation from tombstone\n- [ ] cursor reset and missed-event tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-040",
+      "title": "[FS-040] Filesystem watcher and background daemon",
+      "milestone": "M4 — Resilient automatic sync v0.2",
+      "labels": [
+        "priority:P1",
+        "area:sync",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-029",
+        "FS-039"
+      ],
+      "acceptance_criteria": [
+        "Watch and poll reconciliation, offline queue, retry/backoff, pause/status, safe restart",
+        "resource limits"
+      ],
+      "body": "<!-- filesync-plan-id: FS-040 -->\n\n## Problem and outcome\n\nFilesystem watcher and background daemon.\n\n## Scope\n\nDeliver the criteria below within M4 — Resilient automatic sync v0.2. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-029, FS-039\n\n## Acceptance criteria\n\n- [ ] Watch and poll reconciliation, offline queue, retry/backoff, pause/status, safe restart\n- [ ] resource limits\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-041",
+      "title": "[FS-041] Content-defined chunking and benchmark comparison",
+      "milestone": "M4 — Resilient automatic sync v0.2",
+      "labels": [
+        "priority:P1",
+        "area:storage",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-013",
+        "FS-021"
+      ],
+      "acceptance_criteria": [
+        "Versioned algorithm with migration/backward compatibility, compare front insertion and changed-block bytes vs fixed chunks",
+        "integrity tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-041 -->\n\n## Problem and outcome\n\nContent-defined chunking and benchmark comparison.\n\n## Scope\n\nDeliver the criteria below within M4 — Resilient automatic sync v0.2. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-013, FS-021\n\n## Acceptance criteria\n\n- [ ] Versioned algorithm with migration/backward compatibility, compare front insertion and changed-block bytes vs fixed chunks\n- [ ] integrity tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-042",
+      "title": "[FS-042] Three-way UTF-8 text merge",
+      "milestone": "M4 — Resilient automatic sync v0.2",
+      "labels": [
+        "priority:P1",
+        "area:versioning",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-027"
+      ],
+      "acceptance_criteria": [
+        "Common ancestor merge, nonoverlap automatically merges, overlap preserved for review, binary fallback",
+        "race tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-042 -->\n\n## Problem and outcome\n\nThree-way UTF-8 text merge.\n\n## Scope\n\nDeliver the criteria below within M4 — Resilient automatic sync v0.2. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-027\n\n## Acceptance criteria\n\n- [ ] Common ancestor merge, nonoverlap automatically merges, overlap preserved for review, binary fallback\n- [ ] race tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-043",
+      "title": "[FS-043] Selective sync, mass-change guard and resource limits",
+      "milestone": "M4 — Resilient automatic sync v0.2",
+      "labels": [
+        "priority:P1",
+        "area:sync",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-040"
+      ],
+      "acceptance_criteria": [
+        "Selective paths, pause on mass deletions, disk/network quotas and backpressure",
+        "never silently delete local changes"
+      ],
+      "body": "<!-- filesync-plan-id: FS-043 -->\n\n## Problem and outcome\n\nSelective sync, mass-change guard and resource limits.\n\n## Scope\n\nDeliver the criteria below within M4 — Resilient automatic sync v0.2. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-040\n\n## Acceptance criteria\n\n- [ ] Selective paths, pause on mass deletions, disk/network quotas and backpressure\n- [ ] never silently delete local changes\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-044",
+      "title": "[FS-044] Retention, trash, safe GC and observability",
+      "milestone": "M4 — Resilient automatic sync v0.2",
+      "labels": [
+        "priority:P1",
+        "area:deploy",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-036",
+        "FS-040"
+      ],
+      "acceptance_criteria": [
+        "Reachability dry-run, safety delay, pending sessions/backup protection, metrics and retention",
+        "fault/recovery tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-044 -->\n\n## Problem and outcome\n\nRetention, trash, safe GC and observability.\n\n## Scope\n\nDeliver the criteria below within M4 — Resilient automatic sync v0.2. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-036, FS-040\n\n## Acceptance criteria\n\n- [ ] Reachability dry-run, safety delay, pending sessions/backup protection, metrics and retention\n- [ ] fault/recovery tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-045",
+      "title": "[FS-045] v0.2 resilience, performance and compatibility gate",
+      "milestone": "M4 — Resilient automatic sync v0.2",
+      "labels": [
+        "priority:P1",
+        "area:testing",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-038",
+        "FS-041",
+        "FS-042",
+        "FS-043",
+        "FS-044"
+      ],
+      "acceptance_criteria": [
+        "Measured benchmark suite, crash/fuzz/OS cases, offline and upgrade smoke tests",
+        "release evidence and known limits"
+      ],
+      "body": "<!-- filesync-plan-id: FS-045 -->\n\n## Problem and outcome\n\nv0.2 resilience, performance and compatibility gate.\n\n## Scope\n\nDeliver the criteria below within M4 — Resilient automatic sync v0.2. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-038, FS-041, FS-042, FS-043, FS-044\n\n## Acceptance criteria\n\n- [ ] Measured benchmark suite, crash/fuzz/OS cases, offline and upgrade smoke tests\n- [ ] release evidence and known limits\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-046",
+      "title": "[FS-046] Define AI gateway threat model and policy",
+      "milestone": "M5 — Permission-aware AI v0.3",
+      "labels": [
+        "priority:P1",
+        "area:ai",
+        "type:security"
+      ],
+      "depends_on": [
+        "FS-025"
+      ],
+      "acceptance_criteria": [
+        "Agent/caller intersection, provider egress and approval policies, prompt injection threats and derived-data rules",
+        "ADR reviewed"
+      ],
+      "body": "<!-- filesync-plan-id: FS-046 -->\n\n## Problem and outcome\n\nDefine AI gateway threat model and policy.\n\n## Scope\n\nDeliver the criteria below within M5 — Permission-aware AI v0.3. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-025\n\n## Acceptance criteria\n\n- [ ] Agent/caller intersection, provider egress and approval policies, prompt injection threats and derived-data rules\n- [ ] ADR reviewed\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-047",
+      "title": "[FS-047] Provider abstraction and local inference option",
+      "milestone": "M5 — Permission-aware AI v0.3",
+      "labels": [
+        "priority:P1",
+        "area:ai",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-046"
+      ],
+      "acceptance_criteria": [
+        "Disabled by default",
+        "local stub and optional provider",
+        "scoped credentials, bounded usage, no unexpected external calls"
+      ],
+      "body": "<!-- filesync-plan-id: FS-047 -->\n\n## Problem and outcome\n\nProvider abstraction and local inference option.\n\n## Scope\n\nDeliver the criteria below within M5 — Permission-aware AI v0.3. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-046\n\n## Acceptance criteria\n\n- [ ] Disabled by default\n- [ ] local stub and optional provider\n- [ ] scoped credentials, bounded usage, no unexpected external calls\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-048",
+      "title": "[FS-048] Permission-aware document extraction and search",
+      "milestone": "M5 — Permission-aware AI v0.3",
+      "labels": [
+        "priority:P1",
+        "area:ai",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-046",
+        "FS-047"
+      ],
+      "acceptance_criteria": [
+        "Sandboxed parsers, authorized revision retrieval, revocation/index invalidation, no leakage via derived metadata",
+        "adversarial tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-048 -->\n\n## Problem and outcome\n\nPermission-aware document extraction and search.\n\n## Scope\n\nDeliver the criteria below within M5 — Permission-aware AI v0.3. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-046, FS-047\n\n## Acceptance criteria\n\n- [ ] Sandboxed parsers, authorized revision retrieval, revocation/index invalidation, no leakage via derived metadata\n- [ ] adversarial tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-049",
+      "title": "[FS-049] Expose scoped MCP tools and audited agent sessions",
+      "milestone": "M5 — Permission-aware AI v0.3",
+      "labels": [
+        "priority:P1",
+        "area:ai",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-046",
+        "FS-047"
+      ],
+      "acceptance_criteria": [
+        "Narrow identity and capability checks on every tool",
+        "denied access tested",
+        "no generic shell/filesystem or grant tool"
+      ],
+      "body": "<!-- filesync-plan-id: FS-049 -->\n\n## Problem and outcome\n\nExpose scoped MCP tools and audited agent sessions.\n\n## Scope\n\nDeliver the criteria below within M5 — Permission-aware AI v0.3. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-046, FS-047\n\n## Acceptance criteria\n\n- [ ] Narrow identity and capability checks on every tool\n- [ ] denied access tested\n- [ ] no generic shell/filesystem or grant tool\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-050",
+      "title": "[FS-050] AI changesets with human approval and stale-head guards",
+      "milestone": "M5 — Permission-aware AI v0.3",
+      "labels": [
+        "priority:P1",
+        "area:ai",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-027",
+        "FS-049"
+      ],
+      "acceptance_criteria": [
+        "Reviewable diff/proposal, authorship, approve/reject, current policy and expected revision enforced, prompt-injection and revocation tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-050 -->\n\n## Problem and outcome\n\nAI changesets with human approval and stale-head guards.\n\n## Scope\n\nDeliver the criteria below within M5 — Permission-aware AI v0.3. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-027, FS-049\n\n## Acceptance criteria\n\n- [ ] Reviewable diff/proposal, authorship, approve/reject, current policy and expected revision enforced, prompt-injection and revocation tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-051",
+      "title": "[FS-051] AI security and private deployment acceptance",
+      "milestone": "M5 — Permission-aware AI v0.3",
+      "labels": [
+        "priority:P1",
+        "area:testing",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-048",
+        "FS-049",
+        "FS-050"
+      ],
+      "acceptance_criteria": [
+        "AI absent mode remains functional",
+        "egress denied local mode",
+        "leakage/adversarial tests and audit evidence",
+        "release docs"
+      ],
+      "body": "<!-- filesync-plan-id: FS-051 -->\n\n## Problem and outcome\n\nAI security and private deployment acceptance.\n\n## Scope\n\nDeliver the criteria below within M5 — Permission-aware AI v0.3. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-048, FS-049, FS-050\n\n## Acceptance criteria\n\n- [ ] AI absent mode remains functional\n- [ ] egress denied local mode\n- [ ] leakage/adversarial tests and audit evidence\n- [ ] release docs\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-052",
+      "title": "[FS-052] Native client and system tray",
+      "milestone": "M6 — Desktop workflows v0.3",
+      "labels": [
+        "priority:P1",
+        "area:desktop",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-040"
+      ],
+      "acceptance_criteria": [
+        "Core daemon reused, workspace setup, status/pause/resume and notifications",
+        "tested OS packages"
+      ],
+      "body": "<!-- filesync-plan-id: FS-052 -->\n\n## Problem and outcome\n\nNative client and system tray.\n\n## Scope\n\nDeliver the criteria below within M6 — Desktop workflows v0.3. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-040\n\n## Acceptance criteria\n\n- [ ] Core daemon reused, workspace setup, status/pause/resume and notifications\n- [ ] tested OS packages\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-053",
+      "title": "[FS-053] Credential vault and platform context menus",
+      "milestone": "M6 — Desktop workflows v0.3",
+      "labels": [
+        "priority:P1",
+        "area:desktop",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-052"
+      ],
+      "acceptance_criteria": [
+        "Keychain/Credential Manager adapter, context actions open/share/history/sync",
+        "no elevated shortcuts or plaintext credentials",
+        "OS smoke tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-053 -->\n\n## Problem and outcome\n\nCredential vault and platform context menus.\n\n## Scope\n\nDeliver the criteria below within M6 — Desktop workflows v0.3. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-052\n\n## Acceptance criteria\n\n- [ ] Keychain/Credential Manager adapter, context actions open/share/history/sync\n- [ ] no elevated shortcuts or plaintext credentials\n- [ ] OS smoke tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-054",
+      "title": "[FS-054] Selective sync UX and files-on-demand feasibility",
+      "milestone": "M6 — Desktop workflows v0.3",
+      "labels": [
+        "priority:P1",
+        "area:desktop",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-043",
+        "FS-052"
+      ],
+      "acceptance_criteria": [
+        "Selective sync works",
+        "platform feasibility ADR and failure safety tests before enabling placeholders"
+      ],
+      "body": "<!-- filesync-plan-id: FS-054 -->\n\n## Problem and outcome\n\nSelective sync UX and files-on-demand feasibility.\n\n## Scope\n\nDeliver the criteria below within M6 — Desktop workflows v0.3. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-043, FS-052\n\n## Acceptance criteria\n\n- [ ] Selective sync works\n- [ ] platform feasibility ADR and failure safety tests before enabling placeholders\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-055",
+      "title": "[FS-055] Desktop compatibility and distribution gate",
+      "milestone": "M6 — Desktop workflows v0.3",
+      "labels": [
+        "priority:P1",
+        "area:testing",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-052",
+        "FS-053",
+        "FS-054"
+      ],
+      "acceptance_criteria": [
+        "Actual supported OS test matrix recorded",
+        "signing/distribution strategy, install/uninstall and upgrade tests, known limitations"
+      ],
+      "body": "<!-- filesync-plan-id: FS-055 -->\n\n## Problem and outcome\n\nDesktop compatibility and distribution gate.\n\n## Scope\n\nDeliver the criteria below within M6 — Desktop workflows v0.3. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-052, FS-053, FS-054\n\n## Acceptance criteria\n\n- [ ] Actual supported OS test matrix recorded\n- [ ] signing/distribution strategy, install/uninstall and upgrade tests, known limitations\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-056",
+      "title": "[FS-056] Evaluate editor and office interoperability",
+      "milestone": "M7 — Rich collaborative documents v0.4",
+      "labels": [
+        "priority:P2",
+        "area:editor",
+        "type:spike"
+      ],
+      "depends_on": [
+        "FS-038"
+      ],
+      "acceptance_criteria": [
+        "Compare open-source licenses and import/export fidelity, CRDT architecture, security",
+        "proof of concept and ADR"
+      ],
+      "body": "<!-- filesync-plan-id: FS-056 -->\n\n## Problem and outcome\n\nEvaluate editor and office interoperability.\n\n## Scope\n\nDeliver the criteria below within M7 — Rich collaborative documents v0.4. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-038\n\n## Acceptance criteria\n\n- [ ] Compare open-source licenses and import/export fidelity, CRDT architecture, security\n- [ ] proof of concept and ADR\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-057",
+      "title": "[FS-057] Real-time rich text and immutable snapshots",
+      "milestone": "M7 — Rich collaborative documents v0.4",
+      "labels": [
+        "priority:P2",
+        "area:editor",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-056"
+      ],
+      "acceptance_criteria": [
+        "Two users edit concurrently with authorized WebSocket sessions",
+        "operation persistence, reconnect/revocation",
+        "version rollback"
+      ],
+      "body": "<!-- filesync-plan-id: FS-057 -->\n\n## Problem and outcome\n\nReal-time rich text and immutable snapshots.\n\n## Scope\n\nDeliver the criteria below within M7 — Rich collaborative documents v0.4. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-056\n\n## Acceptance criteria\n\n- [ ] Two users edit concurrently with authorized WebSocket sessions\n- [ ] operation persistence, reconnect/revocation\n- [ ] version rollback\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-058",
+      "title": "[FS-058] Comments, mentions and collaboration workflow",
+      "milestone": "M7 — Rich collaborative documents v0.4",
+      "labels": [
+        "priority:P2",
+        "area:editor",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-057"
+      ],
+      "acceptance_criteria": [
+        "Permission-filtered notifications, annotations and review",
+        "no disclosure of inaccessible content",
+        "E2E"
+      ],
+      "body": "<!-- filesync-plan-id: FS-058 -->\n\n## Problem and outcome\n\nComments, mentions and collaboration workflow.\n\n## Scope\n\nDeliver the criteria below within M7 — Rich collaborative documents v0.4. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-057\n\n## Acceptance criteria\n\n- [ ] Permission-filtered notifications, annotations and review\n- [ ] no disclosure of inaccessible content\n- [ ] E2E\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-059",
+      "title": "[FS-059] Validate document import/export and revision comparison",
+      "milestone": "M7 — Rich collaborative documents v0.4",
+      "labels": [
+        "priority:P2",
+        "area:editor",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-057"
+      ],
+      "acceptance_criteria": [
+        "Fixture corpus, fidelity report, safe parser/export, text/semantic diff",
+        "unsupported features documented"
+      ],
+      "body": "<!-- filesync-plan-id: FS-059 -->\n\n## Problem and outcome\n\nValidate document import/export and revision comparison.\n\n## Scope\n\nDeliver the criteria below within M7 — Rich collaborative documents v0.4. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-057\n\n## Acceptance criteria\n\n- [ ] Fixture corpus, fidelity report, safe parser/export, text/semantic diff\n- [ ] unsupported features documented\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-060",
+      "title": "[FS-060] Spreadsheet formula and collaboration feasibility",
+      "milestone": "M8 — Data and enterprise platform",
+      "labels": [
+        "priority:P2",
+        "area:editor",
+        "type:spike"
+      ],
+      "depends_on": [
+        "FS-056"
+      ],
+      "acceptance_criteria": [
+        "License and formula compatibility matrix, cells/worksheets/charts POC",
+        "round-trip test plan and security ADR"
+      ],
+      "body": "<!-- filesync-plan-id: FS-060 -->\n\n## Problem and outcome\n\nSpreadsheet formula and collaboration feasibility.\n\n## Scope\n\nDeliver the criteria below within M8 — Data and enterprise platform. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-056\n\n## Acceptance criteria\n\n- [ ] License and formula compatibility matrix, cells/worksheets/charts POC\n- [ ] round-trip test plan and security ADR\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-061",
+      "title": "[FS-061] Collaborative spreadsheets and semantic cell diffs",
+      "milestone": "M8 — Data and enterprise platform",
+      "labels": [
+        "priority:P2",
+        "area:editor",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-060"
+      ],
+      "acceptance_criteria": [
+        "Tested concurrent edits, version snapshots, formulas/charts for documented subset",
+        "permissions and export validation"
+      ],
+      "body": "<!-- filesync-plan-id: FS-061 -->\n\n## Problem and outcome\n\nCollaborative spreadsheets and semantic cell diffs.\n\n## Scope\n\nDeliver the criteria below within M8 — Data and enterprise platform. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-060\n\n## Acceptance criteria\n\n- [ ] Tested concurrent edits, version snapshots, formulas/charts for documented subset\n- [ ] permissions and export validation\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-062",
+      "title": "[FS-062] Large data/query workspace",
+      "milestone": "M8 — Data and enterprise platform",
+      "labels": [
+        "priority:P2",
+        "area:data",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-038"
+      ],
+      "acceptance_criteria": [
+        "Bounded Arrow/Parquet/DuckDB evaluation",
+        "query subsets and charts, no full dataset browser loading",
+        "safe sandbox and derived-output auth"
+      ],
+      "body": "<!-- filesync-plan-id: FS-062 -->\n\n## Problem and outcome\n\nLarge data/query workspace.\n\n## Scope\n\nDeliver the criteria below within M8 — Data and enterprise platform. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-038\n\n## Acceptance criteria\n\n- [ ] Bounded Arrow/Parquet/DuckDB evaluation\n- [ ] query subsets and charts, no full dataset browser loading\n- [ ] safe sandbox and derived-output auth\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-063",
+      "title": "[FS-063] Enterprise OIDC/group provisioning",
+      "milestone": "M8 — Data and enterprise platform",
+      "labels": [
+        "priority:P2",
+        "area:auth",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-025",
+        "FS-035"
+      ],
+      "acceptance_criteria": [
+        "Internal IdP support, issuer/audience checks, provisioning/revocation and fallback policy",
+        "integration tests"
+      ],
+      "body": "<!-- filesync-plan-id: FS-063 -->\n\n## Problem and outcome\n\nEnterprise OIDC/group provisioning.\n\n## Scope\n\nDeliver the criteria below within M8 — Data and enterprise platform. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-025, FS-035\n\n## Acceptance criteria\n\n- [ ] Internal IdP support, issuer/audience checks, provisioning/revocation and fallback policy\n- [ ] integration tests\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-064",
+      "title": "[FS-064] Extensibility, webhooks and automation",
+      "milestone": "M8 — Data and enterprise platform",
+      "labels": [
+        "priority:P2",
+        "area:api",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-039",
+        "FS-046"
+      ],
+      "acceptance_criteria": [
+        "Scoped signed events, reliable retries/idempotency, approval workflows",
+        "prevent SSRF and data leakage"
+      ],
+      "body": "<!-- filesync-plan-id: FS-064 -->\n\n## Problem and outcome\n\nExtensibility, webhooks and automation.\n\n## Scope\n\nDeliver the criteria below within M8 — Data and enterprise platform. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-039, FS-046\n\n## Acceptance criteria\n\n- [ ] Scoped signed events, reliable retries/idempotency, approval workflows\n- [ ] prevent SSRF and data leakage\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-065",
+      "title": "[FS-065] Workspace snapshots, changesets and branching ADR",
+      "milestone": "M8 — Data and enterprise platform",
+      "labels": [
+        "priority:P2",
+        "area:versioning",
+        "type:spike"
+      ],
+      "depends_on": [
+        "FS-027"
+      ],
+      "acceptance_criteria": [
+        "Evaluate atomic multi-resource history, branch permissions and conflict handling",
+        "prototype with invariants, not premature implementation"
+      ],
+      "body": "<!-- filesync-plan-id: FS-065 -->\n\n## Problem and outcome\n\nWorkspace snapshots, changesets and branching ADR.\n\n## Scope\n\nDeliver the criteria below within M8 — Data and enterprise platform. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-027\n\n## Acceptance criteria\n\n- [ ] Evaluate atomic multi-resource history, branch permissions and conflict handling\n- [ ] prototype with invariants, not premature implementation\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-066",
+      "title": "[FS-066] Optional E2EE and enterprise storage architecture",
+      "milestone": "M8 — Data and enterprise platform",
+      "labels": [
+        "priority:P2",
+        "area:storage",
+        "type:spike"
+      ],
+      "depends_on": [
+        "FS-036",
+        "FS-046"
+      ],
+      "acceptance_criteria": [
+        "Key lifecycle, sharing/rotation/recovery threat model and search/AI trade-offs",
+        "implementation only after owner accepts design"
+      ],
+      "body": "<!-- filesync-plan-id: FS-066 -->\n\n## Problem and outcome\n\nOptional E2EE and enterprise storage architecture.\n\n## Scope\n\nDeliver the criteria below within M8 — Data and enterprise platform. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-036, FS-046\n\n## Acceptance criteria\n\n- [ ] Key lifecycle, sharing/rotation/recovery threat model and search/AI trade-offs\n- [ ] implementation only after owner accepts design\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-067",
+      "title": "[FS-067] Portability, governance and enterprise deployment",
+      "milestone": "M8 — Data and enterprise platform",
+      "labels": [
+        "priority:P2",
+        "area:governance",
+        "type:chore"
+      ],
+      "depends_on": [
+        "FS-045",
+        "FS-063"
+      ],
+      "acceptance_criteria": [
+        "Workspace export/import with identity remapping and version integrity",
+        "retention/legal-hold feasibility, operational documentation"
+      ],
+      "body": "<!-- filesync-plan-id: FS-067 -->\n\n## Problem and outcome\n\nPortability, governance and enterprise deployment.\n\n## Scope\n\nDeliver the criteria below within M8 — Data and enterprise platform. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-045, FS-063\n\n## Acceptance criteria\n\n- [ ] Workspace export/import with identity remapping and version integrity\n- [ ] retention/legal-hold feasibility, operational documentation\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    },
+    {
+      "id": "FS-068",
+      "title": "[FS-068] Advanced sharing, preview, search and organization UX",
+      "milestone": "M8 — Data and enterprise platform",
+      "labels": [
+        "priority:P2",
+        "area:web",
+        "type:feature"
+      ],
+      "depends_on": [
+        "FS-033",
+        "FS-039"
+      ],
+      "acceptance_criteria": [
+        "Split into scoped issues for expiring/upload-only links, safe previews/OCR, tags/favorites, notifications, quotas and administration",
+        "no new sharing default"
+      ],
+      "body": "<!-- filesync-plan-id: FS-068 -->\n\n## Problem and outcome\n\nAdvanced sharing, preview, search and organization UX.\n\n## Scope\n\nDeliver the criteria below within M8 — Data and enterprise platform. Preserve the safety invariants in specification section 3.\n\n## Dependencies\n\nFS-033, FS-039\n\n## Acceptance criteria\n\n- [ ] Split into scoped issues for expiring/upload-only links, safe previews/OCR, tags/favorites, notifications, quotas and administration\n- [ ] no new sharing default\n\n## Tests and evidence\n\nRecord executed commands, results, relevant negative/fault tests, and documentation in the linked PR. Satisfy specification sections 13, 14 and 16 before closure.\n\n## Specification\n\nFILESYNC_CODEX_HANDOFF.md sections 3, 13–16 and 17.4; refer to the domain-specific sections before implementation.\n\n## Non-goals\n\nNo later-phase feature expansion or bypass of authorization, integrity, review or release gates.\n",
+      "github": null
+    }
+  ]
+}
