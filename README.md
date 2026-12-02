@@ -26,6 +26,7 @@ The skeleton only reports its version. No network listener is started.
 - [Backlog manifest](docs/planning/backlog.json)
 - [Architecture](docs/architecture/README.md)
 - [Decisions](docs/adr/README.md)
+- [Development checks](docs/engineering/development.md) and [CI policy](docs/engineering/ci.md)
 - [Contributing](CONTRIBUTING.md) and [security reporting](SECURITY.md)
 
 Planned architecture: Rust modular monolith, PostgreSQL metadata, private

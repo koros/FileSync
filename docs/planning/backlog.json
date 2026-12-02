@@ -205,9 +205,7 @@
       "labels": [
         "priority:P0",
         "area:governance",
-        "type:chore",
-        "decision-needed",
-        "blocked"
+        "type:chore"
       ],
       "depends_on": [],
       "acceptance_criteria": [

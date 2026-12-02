@@ -7,10 +7,10 @@ SPDX-License-Identifier: Apache-2.0
 import argparse
 import json
 import os
-from pathlib import Path
 import re
 import subprocess
 import time
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEPENDENCY_START = "<!-- filesync-dependencies:start -->"
@@ -34,9 +34,7 @@ class GitHub:
             cwd=ROOT,
             check=False,
         )
-        credentials = dict(
-            line.split("=", 1) for line in result.stdout.splitlines() if "=" in line
-        )
+        credentials = dict(line.split("=", 1) for line in result.stdout.splitlines() if "=" in line)
         self.token = credentials.get("password")
         self.last_mutation = 0.0
         if result.returncode or not self.token:
@@ -58,11 +56,23 @@ class GitHub:
             config += "data = " + json.dumps(json.dumps(data)) + "\n"
         result = subprocess.run(
             [
-                "curl", "--silent", "--show-error", "--max-time", "45",
-                "--request", method, "--config", "-", "--write-out", "\n%{http_code}",
+                "curl",
+                "--silent",
+                "--show-error",
+                "--max-time",
+                "45",
+                "--request",
+                method,
+                "--config",
+                "-",
+                "--write-out",
+                "\n%{http_code}",
                 "https://api.github.com/" + path,
             ],
-            input=config, text=True, capture_output=True, check=False,
+            input=config,
+            text=True,
+            capture_output=True,
+            check=False,
         )
         body, _, status = result.stdout.rpartition("\n")
         if result.returncode or not status.isdigit() or int(status) >= 300:
@@ -146,9 +156,10 @@ def inventory(api, repo):
 
 def dependency_body(body, issue, mapping):
     """Change only our managed block; preserve human text and checkboxes."""
-    dependencies = "\n".join(
-        f"Depends on #{mapping[dep]['number']} ({dep})" for dep in issue["depends_on"]
-    ) or "None beyond verified repository access."
+    dependencies = (
+        "\n".join(f"Depends on #{mapping[dep]['number']} ({dep})" for dep in issue["depends_on"])
+        or "None beyond verified repository access."
+    )
     block = f"{DEPENDENCY_START}\n{dependencies}\n{DEPENDENCY_END}"
     if DEPENDENCY_START in body or DEPENDENCY_END in body:
         if body.count(DEPENDENCY_START) != 1 or body.count(DEPENDENCY_END) != 1:
@@ -157,7 +168,9 @@ def dependency_body(body, issue, mapping):
             raise ValueError("Reversed dependency block")
         return re.sub(
             re.escape(DEPENDENCY_START) + r".*?" + re.escape(DEPENDENCY_END),
-            lambda _: block, body, flags=re.S,
+            lambda _: block,
+            body,
+            flags=re.S,
         )
     if body == issue["body"]:
         old = ", ".join(issue["depends_on"]) or "None beyond verified repository access."
@@ -190,16 +203,25 @@ def reconcile(api, manifest, repo, apply=False):
     for milestone in manifest["milestones"]:
         if milestone["title"] not in milestones:
             milestones[milestone["title"]] = api.request(
-                f"repos/{repo}/milestones", "POST",
-                {"title": milestone["title"], "state": "open", "description":
-                 f"Release target: {milestone['title']}\n\nExit gate: {milestone['exit_criteria']}"},
+                f"repos/{repo}/milestones",
+                "POST",
+                {
+                    "title": milestone["title"],
+                    "state": "open",
+                    "description": f"Release target: {milestone['title']}\n\nExit gate: {milestone['exit_criteria']}",
+                },
             )
     for issue in manifest["issues"]:
         if issue["id"] not in issues:
             issues[issue["id"]] = api.request(
-                f"repos/{repo}/issues", "POST",
-                {"title": issue["title"], "body": issue["body"], "labels": issue["labels"],
-                 "milestone": milestones[issue["milestone"]]["number"]},
+                f"repos/{repo}/issues",
+                "POST",
+                {
+                    "title": issue["title"],
+                    "body": issue["body"],
+                    "labels": issue["labels"],
+                    "milestone": milestones[issue["milestone"]]["number"],
+                },
             )
     for issue in manifest["issues"]:
         path = f"repos/{repo}/issues/{issues[issue['id']]['number']}"
@@ -219,10 +241,18 @@ def reconcile(api, manifest, repo, apply=False):
         if dependency_body(remote.get("body") or "", issue, issues) != remote.get("body"):
             raise ValueError("Dependency verification failed")
     return {
-        "repository": target["html_url"], "plan": plan,
-        "issues": {issue["id"]: {"number": issues[issue["id"]]["number"],
-                   "url": issues[issue["id"]]["html_url"]} for issue in manifest["issues"]},
-        "milestones": {m["title"]: milestones[m["title"]]["html_url"] for m in manifest["milestones"]},
+        "repository": target["html_url"],
+        "plan": plan,
+        "issues": {
+            issue["id"]: {
+                "number": issues[issue["id"]]["number"],
+                "url": issues[issue["id"]]["html_url"],
+            }
+            for issue in manifest["issues"]
+        },
+        "milestones": {
+            m["title"]: milestones[m["title"]]["html_url"] for m in manifest["milestones"]
+        },
         "discrepancies": discrepancies,
     }
 

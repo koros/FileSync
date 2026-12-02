@@ -4,7 +4,7 @@
 `backlog.json` is the versioned seed: 68 stable planning IDs, 9 milestones and
 29 labels. Planning IDs are independent of GitHub issue numbers.
 
-The approved repository is https://github.com/koros/FileSync. Use the authenticated
+The approved repository is <https://github.com/koros/FileSync>. Use the authenticated
 Git credential helper for github.com (or configure Git authentication first).
 Python 3.11+, Git and curl are prerequisites. Credentials travel to curl on stdin,
 never in command arguments, logs or committed files. TLS verification stays on.

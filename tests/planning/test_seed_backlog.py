@@ -3,8 +3,8 @@
 import copy
 import importlib.util
 import json
-from pathlib import Path
 import unittest
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 spec = importlib.util.spec_from_file_location("seed", ROOT / "scripts/seed_backlog.py")
@@ -23,8 +23,12 @@ class FakeGitHub:
 
     def request(self, path, method="GET", data=None):
         if path == "repos/koros/FileSync":
-            return {"full_name": "koros/FileSync", "has_issues": True,
-                    "permissions": {"push": True}, "html_url": "https://github.com/koros/FileSync"}
+            return {
+                "full_name": "koros/FileSync",
+                "has_issues": True,
+                "permissions": {"push": True},
+                "html_url": "https://github.com/koros/FileSync",
+            }
         endpoint = path.split("/", 3)[3]
         kind = endpoint.split("?")[0].split("/")[0]
         collection = getattr(self, kind)
@@ -33,7 +37,7 @@ class FakeGitHub:
                 number = int(endpoint.split("/")[1])
                 return copy.deepcopy(next(x for x in collection if x["number"] == number))
             page = int(endpoint.split("page=")[-1])
-            return copy.deepcopy(collection[(page - 1) * 100:page * 100])
+            return copy.deepcopy(collection[(page - 1) * 100 : page * 100])
         self.writes += 1
         if method == "POST":
             item = copy.deepcopy(data)
@@ -41,7 +45,9 @@ class FakeGitHub:
             item["html_url"] = f"https://github.com/koros/FileSync/{kind}/{item['number']}"
             if kind == "issues":
                 item["labels"] = [{"name": label} for label in data["labels"]]
-                item["milestone"] = next(m for m in self.milestones if m["number"] == data["milestone"])
+                item["milestone"] = next(
+                    m for m in self.milestones if m["number"] == data["milestone"]
+                )
                 item["state"] = "open"
             collection.append(item)
             if self.fail_after_create and (self.fail_kind is None or self.fail_kind == kind):
@@ -114,7 +120,10 @@ class TrackerTests(unittest.TestCase):
         self.assertEqual(seed.inventory(self.api, "koros/FileSync")[2], {})
 
     def test_duplicate_or_conflicting_remote_ids_abort(self):
-        self.api.issues = [{"title": "[FS-001] A", "body": ""}, {"title": "[FS-001] B", "body": ""}]
+        self.api.issues = [
+            {"title": "[FS-001] A", "body": ""},
+            {"title": "[FS-001] B", "body": ""},
+        ]
         with self.assertRaises(ValueError):
             seed.inventory(self.api, "koros/FileSync")
         self.api.issues = [{"title": "[FS-001] A", "body": "<!-- filesync-plan-id: FS-002 -->"}]

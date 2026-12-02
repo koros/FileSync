@@ -2,7 +2,7 @@
 
 - Status: Accepted baseline; platform CI verification pending
 - Owner: FileSync maintainers
-- Issue: https://github.com/koros/FileSync/issues/2
+- Issue: <https://github.com/koros/FileSync/issues/2>
 - Date: 2 December 2026
 
 ## Context and options
@@ -43,8 +43,8 @@ This narrow scope cannot prove later authentication or file-safety properties.
 
 ## Sources
 
-- https://static.rust-lang.org/dist/channel-rust-stable.toml
-- https://doc.rust-lang.org/cargo/reference/workspaces.html
-- https://docs.rs/axum/0.8.9/axum/
-- https://docs.rs/sqlx/0.9.1/sqlx/
-- https://www.postgresql.org/support/versioning/
+- <https://static.rust-lang.org/dist/channel-rust-stable.toml>
+- <https://doc.rust-lang.org/cargo/reference/workspaces.html>
+- <https://docs.rs/axum/0.8.9/axum/>
+- <https://docs.rs/sqlx/0.9.1/sqlx/>
+- <https://www.postgresql.org/support/versioning/>

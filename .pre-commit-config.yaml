@@ -1,0 +1,19 @@
+minimum_pre_commit_version: '4.6.2'
+default_install_hook_types: [pre-commit, pre-push]
+repos:
+  - repo: local
+    hooks:
+      - id: filesync-fast
+        name: FileSync fast checks
+        entry: python scripts/check fast
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-commit]
+      - id: filesync-full
+        name: FileSync full checks
+        entry: python scripts/check all
+        language: system
+        pass_filenames: false
+        always_run: true
+        stages: [pre-push]

@@ -2,7 +2,7 @@
 
 ## Verified repository
 
-The owner supplied https://github.com/koros/FileSync. It was empty and public with
+The owner supplied <https://github.com/koros/FileSync>. It was empty and public with
 issues enabled. Existing Git credentials authenticate as `koros` with admin,
 maintain, push, triage and pull permissions. Used the official GitHub REST API
 through curl with credential delivery on stdin; no credential was printed or
