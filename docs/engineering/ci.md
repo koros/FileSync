@@ -23,7 +23,7 @@ contexts: `checks (ubuntu-24.04)`, `checks (macos-15)`, `checks (windows-2025)`,
 `coverage` and `supply-chain`. Do not add a nonexistent status gate or lock out the
 sole maintainer. Enforce no force pushes/deletions and resolve conversations.
 Record actual settings/API limitations in the session evidence before claiming
-protection. Main currently contains only the initial planning bootstrap; M0 PRs
+protection. The licensing/Rust foundation reached main through PR #69; remaining M0 PRs
 must be reviewed in dependency order. Basic protection is active: no force
 push/deletion, admin enforcement and conversation resolution. Required status
 contexts are not yet active because the workflow has not reached main. All five

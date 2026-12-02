@@ -56,3 +56,18 @@ FS-007 explicitly requires owner review. Authentication and protected data work
 must wait for its security design gate, and migrations/security code need actual
 independent human review. The next implementation scope after these gates is
 FS-010 operator bootstrap and revocable sessions.
+
+## Subsequent foundation merge and defensive correction
+
+Observed PR #69 merged by koros into main as f5d775c. Fetch verified main's tree is
+identical to foundation commit 3dbd3a4; no unrelated remote edits were overwritten.
+PR #70 was retargeted to main. Formal GitHub review records are empty; a merge
+is not represented as an independent security review.
+
+The final CLI audit replaced UTF-8-only argument iteration with OS arguments and
+handles output errors explicitly. A Unix invalid-byte argument now exits 2 without
+panic; the added regression test passes. Rust local total is now 8 tests including
+the real DB/process smoke (Windows omits two Unix-specific tests). Clippy, tests
+and integration coverage passed again after that correction. Fresh disposable
+Compose smoke passed and cleaned its own project/volume. The separate manual
+filesync-m0 project was stopped while retaining its data volume and private config.

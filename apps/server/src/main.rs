@@ -1,25 +1,46 @@
 //! Explicit FileSync M0 status server and migration command.
 // SPDX-License-Identifier: Apache-2.0
 
-use std::{io::Read, net::SocketAddr, path::Path, process::ExitCode};
+use std::{
+    io::{Read, Write},
+    net::SocketAddr,
+    path::Path,
+    process::ExitCode,
+};
 
 #[tokio::main]
 async fn main() -> ExitCode {
-    let arguments: Vec<_> = std::env::args().skip(1).collect();
+    let arguments: Vec<_> = std::env::args_os().skip(1).collect();
     match arguments.as_slice() {
         [argument] if argument == "--version" => {
-            println!("filesync-server {}", env!("CARGO_PKG_VERSION"));
-            ExitCode::SUCCESS
-        }
-        [argument] if argument == "serve" || argument == "migrate" => match start(argument).await {
-            Ok(()) => ExitCode::SUCCESS,
-            Err(message) => {
-                eprintln!("{message}");
-                ExitCode::FAILURE
+            match writeln!(
+                std::io::stdout().lock(),
+                "filesync-server {}",
+                env!("CARGO_PKG_VERSION")
+            ) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(_) => ExitCode::FAILURE,
             }
-        },
+        }
+        [argument] if argument == "serve" || argument == "migrate" => {
+            let command = if argument == "serve" {
+                "serve"
+            } else {
+                "migrate"
+            };
+            match start(command).await {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(message) => {
+                    let _ = writeln!(std::io::stderr().lock(), "{message}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
         _ => {
-            eprintln!("Usage: filesync-server --version | serve | migrate");
+            let _ = writeln!(
+                std::io::stderr().lock(),
+                "Usage: filesync-server --version | serve | migrate"
+            );
             ExitCode::from(2)
         }
     }
@@ -70,12 +91,14 @@ async fn start(command: &str) -> Result<(), &'static str> {
     let listener = tokio::net::TcpListener::bind(bind)
         .await
         .map_err(|_| "Cannot bind server listener")?;
-    println!(
+    writeln!(
+        std::io::stdout().lock(),
         "LISTENING {}",
         listener
             .local_addr()
             .map_err(|_| "Cannot inspect listener")?
-    );
+    )
+    .map_err(|_| "Cannot write startup status")?;
     axum::serve(listener, filesync_server::router(pool))
         .with_graceful_shutdown(async {
             let _ = tokio::signal::ctrl_c().await;

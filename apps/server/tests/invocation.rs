@@ -120,3 +120,16 @@ fn database_configuration_rejects_broad_permissions() -> std::io::Result<()> {
     assert!(String::from_utf8_lossy(&output.stderr).contains("only to its owner"));
     Ok(())
 }
+
+#[cfg(unix)]
+#[test]
+fn non_utf8_argument_is_rejected_without_panicking() -> std::io::Result<()> {
+    use std::os::unix::ffi::OsStringExt;
+    let argument = std::ffi::OsString::from_vec(vec![0xff]);
+    let output = Command::new(env!("CARGO_BIN_EXE_filesync-server"))
+        .arg(argument)
+        .output()?;
+    assert_eq!(output.status.code(), Some(2));
+    assert!(!String::from_utf8_lossy(&output.stderr).contains("panicked"));
+    Ok(())
+}
