@@ -1,7 +1,6 @@
 # Initial threat model and authorization specification
 
-Status: proposed; owner review is required by FS-007 before dependent security
-implementation. This document specifies behavior, not an implemented guarantee.
+Status: owner-approved design, 2 December 2026, recorded in ADR 0003. This document specifies behavior, not an implemented guarantee.
 Issue: <https://github.com/koros/FileSync/issues/7>.
 
 ## Trust boundaries and assets
