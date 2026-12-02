@@ -1,0 +1,19 @@
+name: Bug report
+description: Report a reproducible defect using synthetic data only.
+labels: ["type:bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Report security vulnerabilities privately via SECURITY.md. Never include secrets or real files."
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Include revision, platform, synthetic steps, expected and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Sanitized commands and results; no tokens, private paths or file contents.

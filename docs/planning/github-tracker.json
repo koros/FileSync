@@ -1,0 +1,304 @@
+{
+  "repository": "https://github.com/koros/FileSync",
+  "authenticated_identity": "koros",
+  "initial_plan": {
+    "labels": {
+      "create": 27,
+      "reuse": 2
+    },
+    "milestones": {
+      "create": 9,
+      "reuse": 0
+    },
+    "issues": {
+      "create": 68,
+      "reuse": 0
+    }
+  },
+  "issues": {
+    "FS-001": {
+      "number": 1,
+      "url": "https://github.com/koros/FileSync/issues/1"
+    },
+    "FS-002": {
+      "number": 2,
+      "url": "https://github.com/koros/FileSync/issues/2"
+    },
+    "FS-003": {
+      "number": 3,
+      "url": "https://github.com/koros/FileSync/issues/3"
+    },
+    "FS-004": {
+      "number": 4,
+      "url": "https://github.com/koros/FileSync/issues/4"
+    },
+    "FS-005": {
+      "number": 5,
+      "url": "https://github.com/koros/FileSync/issues/5"
+    },
+    "FS-006": {
+      "number": 6,
+      "url": "https://github.com/koros/FileSync/issues/6"
+    },
+    "FS-007": {
+      "number": 7,
+      "url": "https://github.com/koros/FileSync/issues/7"
+    },
+    "FS-008": {
+      "number": 8,
+      "url": "https://github.com/koros/FileSync/issues/8"
+    },
+    "FS-009": {
+      "number": 9,
+      "url": "https://github.com/koros/FileSync/issues/9"
+    },
+    "FS-010": {
+      "number": 10,
+      "url": "https://github.com/koros/FileSync/issues/10"
+    },
+    "FS-011": {
+      "number": 11,
+      "url": "https://github.com/koros/FileSync/issues/11"
+    },
+    "FS-012": {
+      "number": 12,
+      "url": "https://github.com/koros/FileSync/issues/12"
+    },
+    "FS-013": {
+      "number": 13,
+      "url": "https://github.com/koros/FileSync/issues/13"
+    },
+    "FS-014": {
+      "number": 14,
+      "url": "https://github.com/koros/FileSync/issues/14"
+    },
+    "FS-015": {
+      "number": 15,
+      "url": "https://github.com/koros/FileSync/issues/15"
+    },
+    "FS-016": {
+      "number": 16,
+      "url": "https://github.com/koros/FileSync/issues/16"
+    },
+    "FS-017": {
+      "number": 17,
+      "url": "https://github.com/koros/FileSync/issues/17"
+    },
+    "FS-018": {
+      "number": 18,
+      "url": "https://github.com/koros/FileSync/issues/18"
+    },
+    "FS-019": {
+      "number": 19,
+      "url": "https://github.com/koros/FileSync/issues/19"
+    },
+    "FS-020": {
+      "number": 20,
+      "url": "https://github.com/koros/FileSync/issues/20"
+    },
+    "FS-021": {
+      "number": 21,
+      "url": "https://github.com/koros/FileSync/issues/21"
+    },
+    "FS-022": {
+      "number": 22,
+      "url": "https://github.com/koros/FileSync/issues/22"
+    },
+    "FS-023": {
+      "number": 23,
+      "url": "https://github.com/koros/FileSync/issues/23"
+    },
+    "FS-024": {
+      "number": 24,
+      "url": "https://github.com/koros/FileSync/issues/24"
+    },
+    "FS-025": {
+      "number": 25,
+      "url": "https://github.com/koros/FileSync/issues/25"
+    },
+    "FS-026": {
+      "number": 26,
+      "url": "https://github.com/koros/FileSync/issues/26"
+    },
+    "FS-027": {
+      "number": 27,
+      "url": "https://github.com/koros/FileSync/issues/27"
+    },
+    "FS-028": {
+      "number": 28,
+      "url": "https://github.com/koros/FileSync/issues/28"
+    },
+    "FS-029": {
+      "number": 29,
+      "url": "https://github.com/koros/FileSync/issues/29"
+    },
+    "FS-030": {
+      "number": 30,
+      "url": "https://github.com/koros/FileSync/issues/30"
+    },
+    "FS-031": {
+      "number": 31,
+      "url": "https://github.com/koros/FileSync/issues/31"
+    },
+    "FS-032": {
+      "number": 32,
+      "url": "https://github.com/koros/FileSync/issues/32"
+    },
+    "FS-033": {
+      "number": 33,
+      "url": "https://github.com/koros/FileSync/issues/33"
+    },
+    "FS-034": {
+      "number": 34,
+      "url": "https://github.com/koros/FileSync/issues/34"
+    },
+    "FS-035": {
+      "number": 35,
+      "url": "https://github.com/koros/FileSync/issues/35"
+    },
+    "FS-036": {
+      "number": 36,
+      "url": "https://github.com/koros/FileSync/issues/36"
+    },
+    "FS-037": {
+      "number": 37,
+      "url": "https://github.com/koros/FileSync/issues/37"
+    },
+    "FS-038": {
+      "number": 38,
+      "url": "https://github.com/koros/FileSync/issues/38"
+    },
+    "FS-039": {
+      "number": 39,
+      "url": "https://github.com/koros/FileSync/issues/39"
+    },
+    "FS-040": {
+      "number": 40,
+      "url": "https://github.com/koros/FileSync/issues/40"
+    },
+    "FS-041": {
+      "number": 41,
+      "url": "https://github.com/koros/FileSync/issues/41"
+    },
+    "FS-042": {
+      "number": 42,
+      "url": "https://github.com/koros/FileSync/issues/42"
+    },
+    "FS-043": {
+      "number": 43,
+      "url": "https://github.com/koros/FileSync/issues/43"
+    },
+    "FS-044": {
+      "number": 44,
+      "url": "https://github.com/koros/FileSync/issues/44"
+    },
+    "FS-045": {
+      "number": 45,
+      "url": "https://github.com/koros/FileSync/issues/45"
+    },
+    "FS-046": {
+      "number": 46,
+      "url": "https://github.com/koros/FileSync/issues/46"
+    },
+    "FS-047": {
+      "number": 47,
+      "url": "https://github.com/koros/FileSync/issues/47"
+    },
+    "FS-048": {
+      "number": 48,
+      "url": "https://github.com/koros/FileSync/issues/48"
+    },
+    "FS-049": {
+      "number": 49,
+      "url": "https://github.com/koros/FileSync/issues/49"
+    },
+    "FS-050": {
+      "number": 50,
+      "url": "https://github.com/koros/FileSync/issues/50"
+    },
+    "FS-051": {
+      "number": 51,
+      "url": "https://github.com/koros/FileSync/issues/51"
+    },
+    "FS-052": {
+      "number": 52,
+      "url": "https://github.com/koros/FileSync/issues/52"
+    },
+    "FS-053": {
+      "number": 53,
+      "url": "https://github.com/koros/FileSync/issues/53"
+    },
+    "FS-054": {
+      "number": 54,
+      "url": "https://github.com/koros/FileSync/issues/54"
+    },
+    "FS-055": {
+      "number": 55,
+      "url": "https://github.com/koros/FileSync/issues/55"
+    },
+    "FS-056": {
+      "number": 56,
+      "url": "https://github.com/koros/FileSync/issues/56"
+    },
+    "FS-057": {
+      "number": 57,
+      "url": "https://github.com/koros/FileSync/issues/57"
+    },
+    "FS-058": {
+      "number": 58,
+      "url": "https://github.com/koros/FileSync/issues/58"
+    },
+    "FS-059": {
+      "number": 59,
+      "url": "https://github.com/koros/FileSync/issues/59"
+    },
+    "FS-060": {
+      "number": 60,
+      "url": "https://github.com/koros/FileSync/issues/60"
+    },
+    "FS-061": {
+      "number": 61,
+      "url": "https://github.com/koros/FileSync/issues/61"
+    },
+    "FS-062": {
+      "number": 62,
+      "url": "https://github.com/koros/FileSync/issues/62"
+    },
+    "FS-063": {
+      "number": 63,
+      "url": "https://github.com/koros/FileSync/issues/63"
+    },
+    "FS-064": {
+      "number": 64,
+      "url": "https://github.com/koros/FileSync/issues/64"
+    },
+    "FS-065": {
+      "number": 65,
+      "url": "https://github.com/koros/FileSync/issues/65"
+    },
+    "FS-066": {
+      "number": 66,
+      "url": "https://github.com/koros/FileSync/issues/66"
+    },
+    "FS-067": {
+      "number": 67,
+      "url": "https://github.com/koros/FileSync/issues/67"
+    },
+    "FS-068": {
+      "number": 68,
+      "url": "https://github.com/koros/FileSync/issues/68"
+    }
+  },
+  "milestones": {
+    "M0 — Open-source foundation": "https://github.com/koros/FileSync/milestone/1",
+    "M1 — Secure sync vertical slice": "https://github.com/koros/FileSync/milestone/2",
+    "M2 — Sharing, revisions and safe conflicts": "https://github.com/koros/FileSync/milestone/3",
+    "M3 — Web and self-hosted v0.1": "https://github.com/koros/FileSync/milestone/4",
+    "M4 — Resilient automatic sync v0.2": "https://github.com/koros/FileSync/milestone/5",
+    "M5 — Permission-aware AI v0.3": "https://github.com/koros/FileSync/milestone/6",
+    "M6 — Desktop workflows v0.3": "https://github.com/koros/FileSync/milestone/7",
+    "M7 — Rich collaborative documents v0.4": "https://github.com/koros/FileSync/milestone/8",
+    "M8 — Data and enterprise platform": "https://github.com/koros/FileSync/milestone/9"
+  },
+  "validated": true
+}
