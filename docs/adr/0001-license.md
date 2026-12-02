@@ -2,7 +2,7 @@
 
 - Status: Accepted by owner, 2 December 2026
 - Owner: koros
-- Issue: https://github.com/koros/FileSync/issues/1
+- Issue: <https://github.com/koros/FileSync/issues/1>
 - Evidence: Owner explicitly selected Apache-2.0 in the implementation chat.
 
 ## Context and options
