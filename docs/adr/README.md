@@ -6,4 +6,5 @@ security or product semantics. Link the real issue and review evidence.
 
 - [0001: License](0001-license.md)
 - [0002: Repository and stack foundation](0002-foundation.md)
+- [0003: Authorization proposal](0003-authorization.md)
 - [Template](template.md)
