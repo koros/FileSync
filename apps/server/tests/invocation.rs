@@ -56,7 +56,13 @@ impl ConfigFixture {
             std::process::id(),
             SEQUENCE.fetch_add(1, Ordering::Relaxed)
         ));
-        std::fs::create_dir(&directory)?;
+        let mut builder = std::fs::DirBuilder::new();
+        #[cfg(unix)]
+        {
+            use std::os::unix::fs::DirBuilderExt;
+            builder.mode(0o700);
+        }
+        builder.create(&directory)?;
         let path = directory.join("database-url");
         let mut options = std::fs::OpenOptions::new();
         options.create_new(true).write(true);
@@ -72,8 +78,7 @@ impl ConfigFixture {
 
 impl Drop for ConfigFixture {
     fn drop(&mut self) {
-        let _ = std::fs::remove_file(&self.path);
-        let _ = std::fs::remove_dir(&self.directory);
+        let _ = std::fs::remove_dir_all(&self.directory);
     }
 }
 
@@ -131,5 +136,25 @@ fn non_utf8_argument_is_rejected_without_panicking() -> std::io::Result<()> {
         .output()?;
     assert_eq!(output.status.code(), Some(2));
     assert!(!String::from_utf8_lossy(&output.stderr).contains("panicked"));
+    Ok(())
+}
+
+#[cfg(unix)]
+#[test]
+fn operator_files_reject_symlinks_directories_and_fifos() -> Result<(), Box<dyn std::error::Error>>
+{
+    let fixture = ConfigFixture::new(b"private synthetic input")?;
+    let link = fixture.directory.join("link");
+    std::os::unix::fs::symlink(&fixture.path, &link)?;
+    assert!(filesync_server::secrets::read_private_file(&link).is_err());
+    assert!(filesync_server::secrets::read_private_file(&fixture.directory).is_err());
+    let fifo = fixture.directory.join("fifo");
+    assert!(Command::new("mkfifo").arg(&fifo).status()?.success());
+    let (send, receive) = std::sync::mpsc::channel();
+    std::thread::spawn(move || {
+        let result = filesync_server::secrets::read_private_file(&fifo).is_err();
+        let _ = send.send(result);
+    });
+    assert!(receive.recv_timeout(std::time::Duration::from_secs(5))?);
     Ok(())
 }

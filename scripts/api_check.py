@@ -9,7 +9,7 @@ import sys
 from pathlib import Path
 
 import yaml
-from jsonschema import Draft202012Validator
+from jsonschema import Draft202012Validator, FormatChecker
 from openapi_spec_validator import validate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -30,7 +30,7 @@ def validate_report(contract, reports):
             operation = contract["paths"][result["path"]][result["method"]]
             content = operation["responses"][str(result["status"])]["content"]
             schema = schema_for(contract, content[result["content_type"]])
-        Draft202012Validator(schema).validate(result["body"])
+        Draft202012Validator(schema, format_checker=FormatChecker()).validate(result["body"])
         if result["status"] >= 400:
             if result["content_type"] != "application/problem+json":
                 raise ValueError("Problem response has wrong content type")
@@ -45,9 +45,15 @@ def main():
         for operation in methods.values():
             if "x-permissions" not in operation or "x-rate-limit" not in operation:
                 raise ValueError("Every operation requires explicit permissions and rate policy")
+            for content in operation.get("requestBody", {}).get("content", {}).values():
+                Draft202012Validator(
+                    schema_for(contract, content), format_checker=FormatChecker()
+                ).validate(content["example"])
             for response in operation["responses"].values():
                 for content in response.get("content", {}).values():
-                    Draft202012Validator(schema_for(contract, content)).validate(content["example"])
+                    Draft202012Validator(
+                        schema_for(contract, content), format_checker=FormatChecker()
+                    ).validate(content["example"])
     subprocess.run([sys.executable, "scripts/generate_api.py", "--check"], cwd=ROOT, check=True)
     if len(sys.argv) > 1:
         validate_report(contract, json.loads(Path(sys.argv[1]).read_text()))

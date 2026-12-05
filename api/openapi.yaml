@@ -4,15 +4,16 @@ info:
   version: 0.0.0
   description: Experimental M0 status API. File and identity endpoints are not implemented.
 servers:
-  - url: http://127.0.0.1:8080
-    description: Explicit loopback development only; TLS required for non-loopback deployments.
+- url: http://127.0.0.1:8080
+  description: Explicit loopback development only; TLS required for non-loopback deployments.
 security: []
 paths:
   /api/v1/health:
     get:
       operationId: health
       summary: Report process liveness without internal details
-      description: Public; no credentials, topology, filenames or dependency details returned. Maximum response 1 KiB.
+      description: Public; no credentials, topology, filenames or dependency details returned. Maximum
+        response 1 KiB.
       x-permissions: []
       x-rate-limit: Operator ingress rate limit; no expensive work performed.
       responses:
@@ -51,13 +52,240 @@ paths:
                 title: Service unavailable
                 status: 503
                 code: unavailable
+  /api/v1/sessions:
+    post:
+      operationId: login
+      summary: Authenticate an operator-created local account
+      description: No registration or default account. Bearer token returned once; no cookie is set. Request
+        <=8 KiB, username <=64 ASCII characters, password <=256 Unicode characters/1024 bytes. Responses
+        are not cacheable.
+      security: []
+      x-permissions: []
+      x-rate-limit: Persistent 30 requests/minute globally and 5 per canonical username; two password
+        workers; bounded identity request concurrency.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginCredentials'
+            example:
+              username: alice
+              password: ''
+      responses:
+        '200':
+          description: A fresh one-hour opaque bearer credential; keep it private.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SessionResponse'
+              example:
+                token: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+                expires_in_seconds: 3600
+        '400':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:invalid_request
+                title: Invalid request
+                status: 400
+                code: invalid_request
+        '401':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:unauthorized
+                title: Invalid credentials
+                status: 401
+                code: unauthorized
+        '413':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:payload_too_large
+                title: Request too large
+                status: 413
+                code: payload_too_large
+        '429':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:rate_limited
+                title: Too many requests
+                status: 429
+                code: rate_limited
+        '503':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:unavailable
+                title: Service unavailable
+                status: 503
+                code: unavailable
+        '504':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:request_timeout
+                title: Request timed out
+                status: 504
+                code: request_timeout
+  /api/v1/me:
+    get:
+      operationId: current_identity
+      summary: Get only the current authenticated local identity
+      description: Checks current user activation, expiry and revocation in PostgreSQL on every request.
+        No resource/tenant rights are implied. Never accepts tokens in URLs or cookies.
+      security:
+      - bearerSession: []
+      x-permissions:
+      - authenticated
+      x-rate-limit: At most 32 concurrent identity requests, a five-connection DB pool and ten-second
+        request deadline.
+      responses:
+        '200':
+          description: Current local identity only; no resource metadata.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Identity'
+              example:
+                user_id: 00000000-0000-4000-8000-000000000000
+                username: alice
+        '401':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:unauthorized
+                title: Invalid credentials
+                status: 401
+                code: unauthorized
+        '429':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:rate_limited
+                title: Too many requests
+                status: 429
+                code: rate_limited
+        '503':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:unavailable
+                title: Service unavailable
+                status: 503
+                code: unavailable
+        '504':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:request_timeout
+                title: Request timed out
+                status: 504
+                code: request_timeout
+  /api/v1/sessions/current:
+    delete:
+      operationId: logout
+      summary: Revoke the presented opaque token
+      description: Accepts only a canonical Bearer value in Authorization. Idempotently revokes this verifier;
+        returns 204 for an already absent/revoked canonical token to avoid a presence oracle. Grants no
+        access to identity or content. No cookies, body or query token.
+      security:
+      - bearerSession: []
+      x-permissions:
+      - presented-session-only
+      x-rate-limit: At most 32 concurrent identity requests and ten-second request deadline.
+      responses:
+        '204':
+          description: The presented token cannot authorize future requests.
+        '401':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:unauthorized
+                title: Invalid credentials
+                status: 401
+                code: unauthorized
+        '429':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:rate_limited
+                title: Too many requests
+                status: 429
+                code: rate_limited
+        '503':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:unavailable
+                title: Service unavailable
+                status: 503
+                code: unavailable
+        '504':
+          description: Generic error without credentials or identity-disclosure details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:request_timeout
+                title: Request timed out
+                status: 504
+                code: request_timeout
 components:
   schemas:
     Health:
       description: Public process liveness response.
       type: object
       additionalProperties: false
-      required: [status]
+      required:
+      - status
       properties:
         status:
           type: string
@@ -67,7 +295,8 @@ components:
       description: Public readiness response, with no dependency details.
       type: object
       additionalProperties: false
-      required: [status]
+      required:
+      - status
       properties:
         status:
           type: string
@@ -77,7 +306,11 @@ components:
       description: RFC 9457 problem details with a stable application code.
       type: object
       additionalProperties: false
-      required: [type, title, status, code]
+      required:
+      - type
+      - title
+      - status
+      - code
       properties:
         type:
           type: string
@@ -94,3 +327,68 @@ components:
         code:
           type: string
           description: Stable application error code.
+    LoginCredentials:
+      description: Sensitive local account credentials; never log or debug-print.
+      x-sensitive: true
+      type: object
+      additionalProperties: false
+      required:
+      - username
+      - password
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 64
+          description: Local ASCII username; normalized to lowercase.
+          pattern: ^[A-Za-z][A-Za-z0-9_-]{0,63}$
+        password:
+          type: string
+          maxLength: 256
+          writeOnly: true
+          description: Exact password input, never truncated or normalized.
+    SessionResponse:
+      description: Sensitive one-time token response; never persist in logs or artifacts.
+      x-sensitive: true
+      type: object
+      additionalProperties: false
+      required:
+      - token
+      - expires_in_seconds
+      properties:
+        token:
+          type: string
+          minLength: 43
+          maxLength: 43
+          readOnly: true
+          description: Opaque credential returned once; not a resource ID.
+          pattern: ^[A-Za-z0-9_-]{43}$
+        expires_in_seconds:
+          type: integer
+          minimum: 3600
+          maximum: 3600
+          description: Session lifetime, measured by the authoritative database clock.
+    Identity:
+      description: Current authenticated user only; implies no content or tenant access.
+      type: object
+      additionalProperties: false
+      required:
+      - user_id
+      - username
+      properties:
+        user_id:
+          type: string
+          format: uuid
+          description: Stable opaque local user ID.
+        username:
+          type: string
+          description: Canonical local username.
+          minLength: 1
+          maxLength: 64
+          pattern: ^[a-z][a-z0-9_-]{0,63}$
+  securitySchemes:
+    bearerSession:
+      type: http
+      scheme: bearer
+      description: 256-bit random opaque session token, checked against its stored SHA-256 verifier and
+        current expiry/revocation/user state.

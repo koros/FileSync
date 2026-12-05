@@ -3,7 +3,10 @@
 FileSync will be a self-hosted modular monolith. The server is authoritative for
 identity, policy, immutable history and resource heads; clients are untrusted.
 The current Rust scaffold has version, migration and status-server commands.
-Only public health/readiness routes exist; no identity or file APIs are present.
+The identity slice adds a reusable transport/storage-independent crypto crate,
+operator-only bootstrap and database-authoritative sessions. HTTP identity DTOs
+and adapters remain separate from those primitives. No file or tenant/resource
+policy API is implemented.
 
 ```mermaid
 flowchart LR
