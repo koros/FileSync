@@ -14,4 +14,5 @@ security or product semantics. Link the real issue and review evidence.
 - [0008: Private immutable local blob storage](0008-storage-durability.md)
 - [0009: Self-hosted offline-runtime boundary](0009-offline-deployment.md)
 - [0010: Disabled-by-default scoped AI boundary](0010-ai-boundary.md)
+- [0011: Local bootstrap and sessions](0011-local-sessions.md)
 - [Template](template.md)

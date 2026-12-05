@@ -23,3 +23,9 @@ Choose vetted library/version, measured password cost, input/rate bounds, recove
 ## Security effects and acceptance evidence
 
 Positive/negative login, bootstrap race, logout/revocation, rate limits, token redaction and no default-account tests are required. Password reset must not bypass account control.
+
+## Implementation follow-up
+
+The FS-010 implementation proposal and exact parameters are recorded in
+[ADR 0011](0011-local-sessions.md). That code remains subject to independent
+security/migration review; this initial baseline is not a release guarantee.

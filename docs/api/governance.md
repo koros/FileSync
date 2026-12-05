@@ -1,11 +1,14 @@
 # API governance and compatibility
 
-OpenAPI 3.1 in `api/openapi.yaml` is the source of truth. M0 exposes only public
-`GET /api/v1/health` and `GET /api/v1/ready`. It has no identity, file, sharing or
-upload endpoints and no external AI. Both status responses omit secrets/topology.
-Readiness uses a bounded schema/version query; unavailable dependencies return
-RFC 9457 `application/problem+json` with a stable code and generic message.
-Unknown paths and unsupported methods return generic 404/405 problems.
+OpenAPI 3.1 in `api/openapi.yaml` is the source of truth. Public status routes are
+`GET /api/v1/health` and `GET /api/v1/ready`. The identity slice adds
+`POST /api/v1/sessions`, authenticated-self `GET /api/v1/me` and presented-token
+`DELETE /api/v1/sessions/current`; no file/sharing/upload route exists.
+See [local identity](../operations/local-identity.md) for exact limits and scope.
+Status and failure responses omit secrets/topology. Readiness checks the exact
+latest successful migration and rejects dirty/newer/missing schema state.
+Errors follow RFC 9457 with stable codes and generic messages. Unknown paths and
+unsupported methods return generic 404/405 problems.
 
 Each new operation must declare security, actions, limits, errors, examples and
 tests. Protected routes require a common evaluator, generic disclosure semantics
@@ -22,8 +25,9 @@ python scripts/check test-integration
 ```
 
 The generator produces versioned Rust DTOs and route constants; CI rejects drift.
-It deliberately rejects unsupported schema/method extensions until reviewed rather
-than guessing conversions. It is not a general OpenAPI SDK generator. Concrete
+It supports the reviewed GET/POST/DELETE surface and closed object DTOs. Sensitive
+schemas omit Debug, enforced by compile-fail doctests. Other schema/method
+extensions fail until deliberately reviewed rather than guessed. It is not a general OpenAPI SDK generator. Concrete
 Rust sync and TypeScript HTTP clients arrive with their consuming CLI/web issues;
 then client generation/drift and request-side schema tests become required too.
 

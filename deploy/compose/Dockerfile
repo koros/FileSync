@@ -2,6 +2,7 @@ FROM rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea
 WORKDIR /src
 COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
 COPY apps/server/ apps/server/
+COPY crates/identity/ crates/identity/
 COPY migrations/ migrations/
 RUN cargo build --release --locked -p filesync-server
 

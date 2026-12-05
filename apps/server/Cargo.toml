@@ -11,12 +11,21 @@ publish = false
 workspace = true
 
 [dependencies]
+filesync-identity = { version = "=0.0.0", path = "../../crates/identity" }
+uuid = { version = "=1.29.3", features = ["v4"] }
+zeroize = "=1.9.2"
+getrandom = "=0.4.3"
+serde_json = "=1.0.154"
 axum = { version = "=0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
 serde = { version = "=1.0.229", features = ["derive"] }
-sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-native-roots", "postgres", "migrate", "macros"] }
-tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread", "net", "signal", "time", "io-util"] }
+sqlx = { version = "=0.9.1", default-features = false, features = ["runtime-tokio", "tls-rustls-ring-native-roots", "postgres", "migrate", "macros", "uuid"] }
+tokio = { version = "=1.54.1", features = ["macros", "rt-multi-thread", "net", "signal", "time", "io-util", "sync"] }
 
 [dev-dependencies]
+url = "=2.5.9"
+tokio = { version = "=1.54.1", features = ["test-util"] }
 http-body-util = "=0.1.5"
 tower = { version = "=0.5.3", features = ["util"] }
-serde_json = "=1.0.154"
+
+[target.'cfg(unix)'.dependencies]
+libc = "=0.2.191"
