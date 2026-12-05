@@ -28,3 +28,7 @@ Python tooling is development-only, hashed in requirements/dev.txt. Go/cargo
 checkers are pinned development tools; no cloud service is required at runtime.
 Full packaging/notice/SBOM automation belongs to the release gates before any
 public artifact distribution.
+
+Manifest primitives use RustCrypto sha2 (MIT OR Apache-2.0), hex (MIT OR
+Apache-2.0), Serde and serde_json (MIT OR Apache-2.0). The development-only
+proptest property harness is MIT OR Apache-2.0; Cargo.lock records its dependencies.
