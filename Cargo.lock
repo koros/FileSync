@@ -351,6 +351,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "filesync-policy"
+version = "0.0.0"
+dependencies = [
+ "uuid",
+]
+
+[[package]]
 name = "filesync-protocol"
 version = "0.0.0"
 dependencies = [
@@ -367,6 +374,7 @@ version = "0.0.0"
 dependencies = [
  "axum",
  "filesync-identity",
+ "filesync-policy",
  "getrandom 0.4.3",
  "http-body-util",
  "libc",

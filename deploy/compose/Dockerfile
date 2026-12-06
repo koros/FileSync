@@ -3,6 +3,7 @@ WORKDIR /src
 COPY Cargo.toml Cargo.lock rust-toolchain.toml ./
 COPY apps/server/ apps/server/
 COPY crates/identity/ crates/identity/
+COPY crates/policy/ crates/policy/
 COPY crates/protocol/ crates/protocol/
 COPY migrations/ migrations/
 RUN cargo build --release --locked -p filesync-server

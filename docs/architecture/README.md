@@ -6,7 +6,9 @@ The current Rust scaffold has version, migration and status-server commands.
 The identity slice adds a reusable transport/storage-independent crypto crate,
 operator-only bootstrap and database-authoritative sessions. HTTP identity DTOs
 and adapters remain separate from those primitives. No file or tenant/resource
-policy API is implemented.
+policy API is implemented. The proposed FS-011 policy crate and migration add
+tenant-scoped constraints and pure self-only decisions; consuming boundaries
+remain FS-012. See [ADR 0013](../adr/0013-policy-model.md).
 
 The protocol crate implements bounded SHA-256/1 MiB manifests independently of
 identity, HTTP and storage. It validates structure, exact chunk bytes and complete
