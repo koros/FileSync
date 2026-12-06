@@ -10,6 +10,11 @@ policy API is implemented. The proposed FS-011 policy crate and migration add
 tenant-scoped constraints and pure self-only decisions; consuming boundaries
 remain FS-012. See [ADR 0013](../adr/0013-policy-model.md).
 
+The protocol crate implements bounded SHA-256/1 MiB manifests independently of
+identity, HTTP and storage. It validates structure, exact chunk bytes and complete
+stream integrity; it creates no revision or access capability. Its format and
+prototype limits are proposed in [ADR 0012](../adr/0012-manifest-primitives.md).
+
 ```mermaid
 flowchart LR
   Clients[CLI and future browser] --> API[Versioned API]
@@ -37,6 +42,6 @@ web client arrive only in their dependent milestones.
 
 [The handoff](../planning/FILESYNC_CODEX_HANDOFF.md) specifies the detailed model.
 Implement and test these invariants before claiming they hold. API/development choices are recorded in ADR 0004. The authorization design in
-[PR #71](https://github.com/koros/FileSync/pull/71) was approved by the owner;
-implementation review is a separate gate.
+[PR #71](https://github.com/koros/FileSync/pull/71) was explicitly approved by the
+owner; implementation security reviews remain separate gates.
 Concurrency, storage-durability and offline-release decisions remain future work.

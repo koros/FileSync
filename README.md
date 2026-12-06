@@ -4,9 +4,9 @@ An early-stage, self-hosted file synchronization project. File integrity,
 explicit authorization and recoverable revisions are the design priorities.
 
 **Status:** M0 foundation is complete. The owner merged local identity/sessions
-in PR #80; separate independent review evidence is not recorded in GitHub.
-FS-011 tenant/policy primitives are implemented for review; no resource routes or
-file synchronization are available. Use synthetic development data.
+and chunk/manifest primitives in PRs #80 and #81. FS-011 tenant/policy primitives
+are implemented for review. No resource routes, file synchronization or supported
+deployment releases are available. Use synthetic development data.
 
 ## Development
 

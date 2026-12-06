@@ -7,4 +7,5 @@
 - Completed the M0 foundation gates and acceptance audit.
 - Added an FS-010 operator/bootstrap/session implementation for security review.
 - Added proposed FS-011 tenant/policy constraints and default-deny decision tests.
+- Added FS-013 bounded, versioned chunk/manifest primitives and property tests.
 - No application release or synchronization capability exists yet.

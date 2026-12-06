@@ -15,5 +15,6 @@ security or product semantics. Link the real issue and review evidence.
 - [0009: Self-hosted offline-runtime boundary](0009-offline-deployment.md)
 - [0010: Disabled-by-default scoped AI boundary](0010-ai-boundary.md)
 - [0011: Local bootstrap and sessions](0011-local-sessions.md)
+- [0012: Bounded manifest primitives](0012-manifest-primitives.md)
 - [0013: Explicit tenant-scoped policy model](0013-policy-model.md)
 - [Template](template.md)
