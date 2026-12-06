@@ -3,9 +3,11 @@
 An early-stage, self-hosted file synchronization project. File integrity,
 explicit authorization and recoverable revisions are the design priorities.
 
-**Status:** M0 foundation is complete. M1 local identity/session implementation is
-under security review. File synchronization and supported deployment releases are
-not available; use synthetic development data.
+**Status:** M0 foundation is complete. The owner merged M1 local identity/sessions
+in PR #80; separate implementation review evidence is not recorded in GitHub.
+M1 chunk/manifest primitives are implemented for review.
+File synchronization and supported deployment releases are not available; use
+synthetic development data.
 
 ## Development
 
