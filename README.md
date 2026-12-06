@@ -3,8 +3,10 @@
 An early-stage, self-hosted file synchronization project. File integrity,
 explicit authorization and recoverable revisions are the design priorities.
 
-**Status:** M0 foundation in progress. There is no usable file synchronization,
-authentication or deployment release yet. The M0 status API is only a development scaffold. Do not use with real data.
+**Status:** M0 foundation is complete. The owner merged local identity/sessions
+and chunk/manifest primitives in PRs #80 and #81. FS-011 tenant/policy primitives
+are implemented for review. No resource routes, file synchronization or supported
+deployment releases are available. Use synthetic development data.
 
 ## Development
 
@@ -21,7 +23,8 @@ python3 -m unittest discover -s tests/planning -v
 
 The binary also has an explicit development status server and migration runner.
 See [local stack setup](docs/operations/development-stack.md) and
-[API governance](docs/api/governance.md). There are no file or identity endpoints.
+[API governance](docs/api/governance.md). See [local operator bootstrap and identity](docs/operations/local-identity.md).
+File and tenant/resource permission endpoints are not implemented.
 
 ## Roadmap and design
 

@@ -1,0 +1,18 @@
+[package]
+name = "filesync-identity"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+argon2 = { version = "=0.6.0", features = ["zeroize"] }
+base64 = "=0.22.1"
+getrandom = "=0.4.3"
+sha2 = "=0.11.3"
+zeroize = "=1.9.2"

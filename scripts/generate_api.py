@@ -21,7 +21,7 @@ def generate(contract):
     ]
     for path, methods in contract["paths"].items():
         for method, operation in methods.items():
-            if method != "get":
+            if method not in {"get", "post", "delete"}:
                 raise ValueError("Review generator extensions before adding HTTP methods")
             ident = operation["operationId"]
             if not re.fullmatch(r"[a-z_]+", ident) or not re.fullmatch(r"/api/v1/[a-z/]+", path):
@@ -34,10 +34,23 @@ def generate(contract):
             raise ValueError("Invalid schema identifier")
         if schema["type"] != "object" or schema.get("additionalProperties") is not False:
             raise ValueError("M0 generator supports only closed object schemas")
+        if schema.get("x-sensitive"):
+            lines.extend(
+                [
+                    f"/// {schema['description']}",
+                    "///",
+                    "/// ```compile_fail",
+                    "/// fn require_debug<T: std::fmt::Debug>() {}",
+                    f"/// require_debug::<filesync_server::generated::{name}>();",
+                    "/// ```",
+                ]
+            )
         lines.extend(
             [
                 f"/// {schema['description']}",
-                "#[derive(Debug, Deserialize, Serialize)]",
+                "#[derive(Deserialize, Serialize)]"
+                if schema.get("x-sensitive")
+                else "#[derive(Debug, Deserialize, Serialize)]",
                 "#[serde(deny_unknown_fields)]",
                 f"pub struct {name} {{",
             ]
