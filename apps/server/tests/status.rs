@@ -12,7 +12,7 @@ async fn public_routes_have_bounded_generic_responses() -> Result<(), Box<dyn st
     let pool = PgPoolOptions::new()
         .acquire_timeout(Duration::from_millis(50))
         .connect_lazy("postgresql://127.0.0.1:1/unavailable")?;
-    let app = filesync_server::router(pool);
+    let app = filesync_server::router(pool).await?;
     for (method, path, status, expected) in [
         (
             "GET",

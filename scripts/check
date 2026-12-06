@@ -81,6 +81,7 @@ def main():
             "warnings",
         )
         run("cargo", "test", "--workspace", "--all-targets", "--all-features", "--locked")
+        run("cargo", "test", "--doc", "--workspace", "--locked")
         run("cargo", "doc", "--workspace", "--no-deps", "--locked")
         run(sys.executable, "-m", "unittest", "discover", "-s", "tests/planning", "-v")
 
