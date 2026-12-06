@@ -1,14 +1,18 @@
 //! M0 status API and migration runner. No protected data routes exist.
 // SPDX-License-Identifier: Apache-2.0
 
+pub mod auth;
+mod auth_http;
 pub mod generated;
+pub mod secrets;
 
 use axum::{
     Json, Router,
-    extract::State,
+    extract::{DefaultBodyLimit, State},
     http::{StatusCode, header},
+    middleware,
     response::{IntoResponse, Response},
-    routing::get,
+    routing::{delete, get, post},
 };
 use generated::{Health, Problem, Readiness};
 use sqlx::{
@@ -16,6 +20,8 @@ use sqlx::{
     postgres::{PgConnectOptions, PgPoolOptions},
 };
 use std::time::Duration;
+
+static MIGRATOR: sqlx::migrate::Migrator = sqlx::migrate!("../../migrations");
 
 /// Connect with bounded pool size, timeout and disabled statement logging.
 pub async fn connect(database_url: &str) -> Result<PgPool, sqlx::Error> {
@@ -29,17 +35,42 @@ pub async fn connect(database_url: &str) -> Result<PgPool, sqlx::Error> {
 
 /// Apply embedded immutable migrations through SQLx's locking and transactions.
 pub async fn migrate(pool: &PgPool) -> Result<(), sqlx::migrate::MigrateError> {
-    sqlx::migrate!("../../migrations").run(pool).await
+    MIGRATOR.run(pool).await
 }
 
-/// Build the public status router without identity or file endpoints.
-pub fn router(pool: PgPool) -> Router {
-    Router::new()
+#[derive(Clone)]
+pub(crate) struct ServerState {
+    pool: PgPool,
+    auth: auth::AuthService,
+    identity_requests: std::sync::Arc<tokio::sync::Semaphore>,
+}
+
+/// Build status and identity routes with bounded sensitive-body/concurrency handling.
+pub async fn router(pool: PgPool) -> Result<Router, auth::AuthError> {
+    let state = ServerState {
+        auth: auth::AuthService::new(pool.clone()).await?,
+        pool,
+        identity_requests: std::sync::Arc::new(tokio::sync::Semaphore::new(32)),
+    };
+    let identity = Router::new()
+        .route(generated::LOGIN_PATH, post(auth_http::login))
+        .route(
+            generated::CURRENT_IDENTITY_PATH,
+            get(auth_http::current_identity),
+        )
+        .route(generated::LOGOUT_PATH, delete(auth_http::logout))
+        .layer(DefaultBodyLimit::max(8192))
+        .route_layer(middleware::from_fn_with_state(
+            state.clone(),
+            auth_http::guard,
+        ));
+    Ok(Router::new()
         .route(generated::HEALTH_PATH, get(health))
         .route(generated::READINESS_PATH, get(readiness))
+        .merge(identity)
         .fallback(not_found)
         .method_not_allowed_fallback(method_not_allowed)
-        .with_state(pool)
+        .with_state(state))
 }
 
 async fn health() -> Json<Health> {
@@ -48,11 +79,12 @@ async fn health() -> Json<Health> {
     })
 }
 
-async fn readiness(State(pool): State<PgPool>) -> Response {
+async fn readiness(State(state): State<ServerState>) -> Response {
     let probe = sqlx::query_scalar::<_, i32>(
-        "SELECT protocol_version FROM filesync_schema WHERE singleton = TRUE",
+        "SELECT protocol_version FROM filesync_schema WHERE singleton = TRUE AND (SELECT max(version) FROM _sqlx_migrations WHERE success) = $1 AND NOT EXISTS (SELECT 1 FROM _sqlx_migrations WHERE NOT success)",
     )
-    .fetch_one(&pool);
+    .bind(MIGRATOR.migrations.iter().map(|migration| migration.version).max().unwrap_or(0))
+    .fetch_one(&state.pool);
     match tokio::time::timeout(Duration::from_secs(2), probe).await {
         Ok(Ok(1)) => Json(Readiness {
             status: "ready".to_owned(),
