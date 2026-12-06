@@ -1,12 +1,7 @@
 //! Explicit FileSync M0 status server and migration command.
 // SPDX-License-Identifier: Apache-2.0
 
-use std::{
-    io::{Read, Write},
-    net::SocketAddr,
-    path::Path,
-    process::ExitCode,
-};
+use std::{io::Write, net::SocketAddr, path::Path, process::ExitCode};
 
 #[tokio::main]
 async fn main() -> ExitCode {
@@ -20,6 +15,15 @@ async fn main() -> ExitCode {
             ) {
                 Ok(()) => ExitCode::SUCCESS,
                 Err(_) => ExitCode::FAILURE,
+            }
+        }
+        [command, flag, path] if command == "bootstrap" && flag == "--credentials-file" => {
+            match bootstrap(Path::new(path)).await {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(message) => {
+                    let _ = writeln!(std::io::stderr().lock(), "{message}");
+                    ExitCode::FAILURE
+                }
             }
         }
         [argument] if argument == "serve" || argument == "migrate" => {
@@ -39,43 +43,49 @@ async fn main() -> ExitCode {
         _ => {
             let _ = writeln!(
                 std::io::stderr().lock(),
-                "Usage: filesync-server --version | serve | migrate"
+                "Usage: filesync-server --version | serve | migrate | bootstrap --credentials-file FILE"
             );
             ExitCode::from(2)
         }
     }
 }
 
-fn database_url(path: &Path) -> Result<String, &'static str> {
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        let metadata = path
-            .metadata()
-            .map_err(|_| "Cannot read database configuration")?;
-        if metadata.permissions().mode() & 0o077 != 0 {
-            return Err("Database configuration must be accessible only to its owner");
-        }
-    }
-    let mut value = String::new();
-    std::fs::File::open(path)
-        .map_err(|_| "Cannot read database configuration")?
-        .take(8193)
-        .read_to_string(&mut value)
-        .map_err(|_| "Cannot read database configuration")?;
-    if value.trim().is_empty() || value.len() > 8192 {
+fn database_url(path: &Path) -> Result<zeroize::Zeroizing<String>, &'static str> {
+    let value = filesync_server::secrets::read_private_file(path)?;
+    if value.trim().is_empty() {
         return Err("Invalid database configuration");
     }
-    Ok(value.trim().to_owned())
+    Ok(value)
 }
 
-async fn start(command: &str) -> Result<(), &'static str> {
+async fn configured_pool() -> Result<sqlx::PgPool, &'static str> {
     let path = std::env::var_os("FILESYNC_DATABASE_URL_FILE")
         .ok_or("FILESYNC_DATABASE_URL_FILE is required; no default credentials exist")?;
     let url = database_url(Path::new(&path))?;
-    let pool = filesync_server::connect(&url)
+    filesync_server::connect(url.trim())
         .await
-        .map_err(|_| "Database connection failed")?;
+        .map_err(|_| "Database connection failed")
+}
+
+async fn bootstrap(path: &Path) -> Result<(), &'static str> {
+    let raw = filesync_server::secrets::read_private_file(path)?;
+    let credentials: filesync_server::generated::LoginCredentials =
+        serde_json::from_str(&raw).map_err(|_| "Invalid bootstrap credentials")?;
+    let username = credentials.username;
+    let password = zeroize::Zeroizing::new(credentials.password);
+    drop(raw);
+    let auth = filesync_server::auth::AuthService::new(configured_pool().await?)
+        .await
+        .map_err(|_| "Identity initialization failed")?;
+    auth.bootstrap(&username, password)
+        .await
+        .map_err(|_| "Operator bootstrap failed or was already completed")?;
+    writeln!(std::io::stdout().lock(), "Operator bootstrap completed")
+        .map_err(|_| "Cannot write startup status")
+}
+
+async fn start(command: &str) -> Result<(), &'static str> {
+    let pool = configured_pool().await?;
     if command == "migrate" {
         return filesync_server::migrate(&pool)
             .await
@@ -88,6 +98,9 @@ async fn start(command: &str) -> Result<(), &'static str> {
     if !bind.ip().is_loopback() && std::env::var("FILESYNC_DEV_HTTP").as_deref() != Ok("1") {
         return Err("Non-loopback HTTP requires explicit FILESYNC_DEV_HTTP=1 for development");
     }
+    let app = filesync_server::router(pool)
+        .await
+        .map_err(|_| "Identity initialization failed")?;
     let listener = tokio::net::TcpListener::bind(bind)
         .await
         .map_err(|_| "Cannot bind server listener")?;
@@ -99,7 +112,7 @@ async fn start(command: &str) -> Result<(), &'static str> {
             .map_err(|_| "Cannot inspect listener")?
     )
     .map_err(|_| "Cannot write startup status")?;
-    axum::serve(listener, filesync_server::router(pool))
+    axum::serve(listener, app)
         .with_graceful_shutdown(async {
             let _ = tokio::signal::ctrl_c().await;
         })

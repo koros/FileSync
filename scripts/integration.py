@@ -97,6 +97,7 @@ def main():
                 **os.environ,
                 "FILESYNC_TEST_DATABASE_URL_FILE": str(secret_file),
                 "FILESYNC_TEST_CONTRACT_REPORT": str(report),
+                "FILESYNC_TEST_AUTH_REPORT": str(reports / "authentication.json"),
             }
             if args.coverage:
                 (ROOT / "target/coverage").mkdir(parents=True, exist_ok=True)
@@ -122,6 +123,12 @@ def main():
                     "--locked",
                 ]
             subprocess.run([*command, "--", "--include-ignored"], cwd=ROOT, env=env, check=True)
+            if args.coverage:
+                subprocess.run(
+                    [sys.executable, "scripts/coverage_gate.py", "target/coverage/lcov.info"],
+                    cwd=ROOT,
+                    check=True,
+                )
             subprocess.run(
                 [sys.executable, "scripts/api_check.py", str(report)], cwd=ROOT, check=True
             )
