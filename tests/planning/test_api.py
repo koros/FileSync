@@ -31,7 +31,7 @@ class ApiTests(unittest.TestCase):
 
     def test_unsupported_generator_extensions_fail_closed(self):
         changed = copy.deepcopy(self.contract)
-        changed["paths"]["/api/v1/health"]["post"] = changed["paths"]["/api/v1/health"]["get"]
+        changed["paths"]["/api/v1/health"]["patch"] = changed["paths"]["/api/v1/health"]["get"]
         with self.assertRaises(ValueError):
             generator.generate(changed)
         changed = copy.deepcopy(self.contract)
