@@ -1,6 +1,6 @@
 # 0013: Explicit tenant-scoped policy model
 
-- Status: Implemented proposal; independent security/migration review required
+- Status: Accepted implementation; independent human review confirmed 6 December 2026
 - Issue: [FS-011](https://github.com/koros/FileSync/issues/11)
 - Builds on: owner-approved ADR 0003 and owner-merged identity PR #80
 
@@ -85,3 +85,13 @@ roots/parents/cycles, rename identity, concurrent sibling collisions, service
 activation rejection, explicit grants/catalog, epoch rollback and revocation.
 Record executed results before claiming acceptance. Independent human security
 and migration review remains required before merge or issue closure.
+
+## Acceptance record
+
+On 6 December 2026 the owner explicitly confirmed in the implementation chat:
+“Yes, I independently reviewed all three” when asked about security/migration
+review of PRs #80, #81 and #82. The acceptance audit is recorded in issues
+FS-010, FS-011 and FS-013 with executed evidence and seven passing CI jobs on their exact
+PR heads and combined main `d9cb363`. This is explicit human confirmation,
+not an inferred review from a merge or a fabricated GitHub review. Earlier
+pending-review statements above describe the state before that confirmation.

@@ -39,6 +39,46 @@ class ApiTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             generator.generate(changed)
 
+    def test_path_parameter_bounds_and_permission_declarations_fail_closed(self):
+        path = "/api/v1/resources/{resource_id}"
+        for field, value in [("required", False), ("name", "other")]:
+            changed = copy.deepcopy(self.contract)
+            changed["paths"][path]["get"]["parameters"][0][field] = value
+            with self.assertRaises(ValueError):
+                generator.generate(changed)
+        changed = copy.deepcopy(self.contract)
+        changed["paths"][path]["get"]["parameters"][0]["schema"]["maxLength"] = 1000
+        with self.assertRaises(ValueError):
+            generator.generate(changed)
+        changed = copy.deepcopy(self.contract)
+        changed["paths"][path]["get"]["x-permissions"] = ['bad"permission']
+        with self.assertRaises(ValueError):
+            generator.generate(changed)
+
+    def test_actual_registry_matrix_is_required_and_detects_drift(self):
+        path = "/api/v1/resources/{resource_id}"
+        matrix = {
+            "routes": [{"method": "get", "path": path, "permissions": ["discover"]}],
+            "cases": {"authorized": 200, "unauthorized": 404},
+        }
+        checker.validate_permission_matrix(self.contract, matrix)
+        for routes in [
+            [],
+            [{"method": "get", "path": path, "permissions": ["read"]}],
+            matrix["routes"] * 2,
+        ]:
+            with self.assertRaises(ValueError):
+                checker.validate_permission_matrix(self.contract, {**matrix, "routes": routes})
+        for field, value in [
+            ("x-resource-authorization", False),
+            ("x-permissions", []),
+            ("security", []),
+        ]:
+            changed = copy.deepcopy(self.contract)
+            changed["paths"][path]["get"][field] = value
+            with self.assertRaises(ValueError):
+                checker.resource_declarations(changed)
+
     def test_actual_response_schema_rejects_extra_fields_and_wrong_status(self):
         result = {
             "path": "/api/v1/health",

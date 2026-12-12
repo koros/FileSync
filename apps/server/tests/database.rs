@@ -116,7 +116,7 @@ async fn empty_database_migration_and_live_server_contract()
     for (method, path, expected) in [
         ("GET", "/api/v1/health", 200),
         ("GET", "/api/v1/ready", 200),
-        ("GET", "/api/v1/resources/unknown", 404),
+        ("GET", "/api/v1/unknown", 404),
         ("POST", "/api/v1/health", 405),
     ] {
         let report = request(address, method, path).await?;

@@ -2,7 +2,8 @@ openapi: 3.1.0
 info:
   title: FileSync API
   version: 0.0.0
-  description: Experimental M0 status API. File and identity endpoints are not implemented.
+  description: Experimental status, local identity and guarded resource metadata API. File transfer and
+    supported releases are not available.
 servers:
 - url: http://127.0.0.1:8080
   description: Explicit loopback development only; TLS required for non-loopback deployments.
@@ -278,6 +279,104 @@ paths:
                 title: Request timed out
                 status: 504
                 code: request_timeout
+  /api/v1/resources/{resource_id}:
+    get:
+      operationId: resource_metadata
+      summary: Read metadata only after current explicit discover authorization
+      description: Current bearer/session, identity, tenant membership, principal and resource policy
+        are checked against trusted DB state. Unknown/malformed and unauthorized IDs return identical
+        generic 404s. No parent inheritance or admin bypass. Lowercase canonical UUID only; metadata response
+        <=2 KiB. No file, chunk, history or global hash endpoint is introduced. In-flight authorized responses
+        may precede revocation; no subsequent positive cache exists.
+      security:
+      - bearerSession: []
+      x-permissions:
+      - discover
+      x-rate-limit: Shared 32 sensitive requests per process; ten-second request deadline; two-second
+        DB statement/lock bounds; <=4096 grants with <=20 actions each.
+      parameters:
+      - name: resource_id
+        in: path
+        required: true
+        schema:
+          type: string
+          format: uuid
+          minLength: 36
+          maxLength: 36
+          pattern: ^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$
+      responses:
+        '200':
+          description: Explicitly discover-authorized projection, no ancestor, owner, grant or storage
+            information.
+          headers:
+            Cache-Control:
+              schema:
+                type: string
+              example: no-store
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResourceMetadata'
+              example:
+                resource_id: 00000000-0000-0000-0000-000000000004
+                name: synthetic.txt
+                kind: file
+        '401':
+          description: Presence-neutral, non-cacheable failure without IDs, names or policy details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:unauthorized
+                title: Invalid credentials
+                status: 401
+                code: unauthorized
+        '404':
+          description: Presence-neutral, non-cacheable failure without IDs, names or policy details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:not_found
+                title: Not found
+                status: 404
+                code: not_found
+        '429':
+          description: Presence-neutral, non-cacheable failure without IDs, names or policy details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:rate_limited
+                title: Too many requests
+                status: 429
+                code: rate_limited
+        '503':
+          description: Presence-neutral, non-cacheable failure without IDs, names or policy details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:unavailable
+                title: Service unavailable
+                status: 503
+                code: unavailable
+        '504':
+          description: Presence-neutral, non-cacheable failure without IDs, names or policy details.
+          content:
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Problem'
+              example:
+                type: urn:filesync:problem:request_timeout
+                title: Request timed out
+                status: 504
+                code: request_timeout
+      x-resource-authorization: true
 components:
   schemas:
     Health:
@@ -386,6 +485,33 @@ components:
           minLength: 1
           maxLength: 64
           pattern: ^[a-z][a-z0-9_-]{0,63}$
+    ResourceMetadata:
+      description: Sensitive authorized metadata only; never log or debug-print names.
+      x-sensitive: true
+      type: object
+      additionalProperties: false
+      required:
+      - resource_id
+      - name
+      - kind
+      properties:
+        resource_id:
+          type: string
+          format: uuid
+          description: Stable opaque resource identifier.
+          minLength: 36
+          maxLength: 36
+        name:
+          type: string
+          minLength: 1
+          maxLength: 255
+          description: Display name only; not a path or storage key. DB enforces at most 255 UTF-8 bytes.
+        kind:
+          type: string
+          enum:
+          - file
+          - folder
+          description: Named resource kind; conveys no descendant access.
   securitySchemes:
     bearerSession:
       type: http

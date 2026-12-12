@@ -24,11 +24,46 @@ def generate(contract):
             if method not in {"get", "post", "delete"}:
                 raise ValueError("Review generator extensions before adding HTTP methods")
             ident = operation["operationId"]
-            if not re.fullmatch(r"[a-z_]+", ident) or not re.fullmatch(r"/api/v1/[a-z/]+", path):
+            if not re.fullmatch(r"[a-z_]+", ident) or not re.fullmatch(
+                r"/api/v1/(?:[a-z_]+|\{[a-z_]+\})(?:/(?:[a-z_]+|\{[a-z_]+\}))*", path
+            ):
                 raise ValueError("Invalid operation identifier/path")
             lines.extend(
                 [f"/// Route for {ident}.", f'pub const {ident.upper()}_PATH: &str = "{path}";', ""]
             )
+            names = re.findall(r"\{([a-z_]+)\}", path)
+            parameters = operation.get("parameters", [])
+            if names:
+                if len(names) != 1 or len(parameters) != 1:
+                    raise ValueError("Only a single reviewed UUID path parameter is supported")
+                parameter = parameters[0]
+                schema = parameter.get("schema", {})
+                if (
+                    parameter.get("name") != names[0]
+                    or parameter.get("in") != "path"
+                    or parameter.get("required") is not True
+                    or schema.get("type") != "string"
+                    or schema.get("format") != "uuid"
+                    or schema.get("maxLength") != 36
+                ):
+                    raise ValueError("Path parameter must be a bounded required UUID")
+            elif parameters:
+                raise ValueError("Undeclared path parameters")
+            permissions = operation["x-permissions"]
+            if not isinstance(permissions, list) or any(
+                not isinstance(p, str) or not re.fullmatch(r"[a-z_]+(?:[.-][a-z_]+)*", p)
+                for p in permissions
+            ):
+                raise ValueError("Invalid permission declaration")
+            values = ", ".join(f'"{p}"' for p in permissions)
+            lines.extend(
+                [
+                    f"/// Required actions for {ident}.",
+                    f"pub const {ident.upper()}_PERMISSIONS: &[&str] = &[{values}];",
+                    "",
+                ]
+            )
+
     for name, schema in contract["components"]["schemas"].items():
         if not re.fullmatch(r"[A-Z][A-Za-z0-9]+", name):
             raise ValueError("Invalid schema identifier")
