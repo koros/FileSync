@@ -1,6 +1,6 @@
 # 0011: Operator bootstrap and revocable local sessions
 
-- Status: Implemented proposal; independent security/migration review pending
+- Status: Accepted implementation; independent human review confirmed 6 December 2026
 - Owner: FileSync maintainers
 - Issue: [FS-010](https://github.com/koros/FileSync/issues/10)
 - Builds on: owner-approved authorization ADR 0003 and identity proposal ADR 0005
@@ -80,3 +80,13 @@ Independent human security/migration review remains required before merge.
 
 The selected memory/work limits are an implementation baseline for this prototype,
 not a claim of conformance to every requirement in the reference standards.
+
+## Acceptance record
+
+On 6 December 2026 the owner explicitly confirmed in the implementation chat:
+“Yes, I independently reviewed all three” when asked about security/migration
+review of PRs #80, #81 and #82. The acceptance audit is recorded in issues
+FS-010, FS-011 and FS-013 with executed evidence and seven passing CI jobs on their exact
+PR heads and combined main `d9cb363`. This is explicit human confirmation,
+not an inferred review from a merge or a fabricated GitHub review. Earlier
+pending-review statements above describe the state before that confirmation.

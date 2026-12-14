@@ -38,9 +38,50 @@ def validate_report(contract, reports):
                 raise ValueError("Problem status differs from HTTP status")
 
 
+def resource_declarations(contract):
+    expected = {}
+    protected = (
+        "resources",
+        "uploads",
+        "revisions",
+        "chunks",
+        "workspaces",
+        "grants",
+        "sync",
+        "conflicts",
+        "audit",
+    )
+    for path, methods in contract["paths"].items():
+        for method, operation in methods.items():
+            domain = path.removeprefix("/api/v1/").split("/")[0]
+            flag = operation.get("x-resource-authorization")
+            if domain in protected and flag is not True:
+                raise ValueError("Resource routes require an actual common-guard declaration")
+            if flag:
+                if not operation["x-permissions"] or operation.get("security") != [
+                    {"bearerSession": []}
+                ]:
+                    raise ValueError(
+                        "Resource routes require explicit actions and bearer authentication"
+                    )
+                expected[(method, path)] = operation["x-permissions"]
+    return expected
+
+
+def validate_permission_matrix(contract, report):
+    actual = {(r["method"], r["path"]): r["permissions"] for r in report["routes"]}
+    if len(actual) != len(report["routes"]) or actual != resource_declarations(contract):
+        raise ValueError("Actual guarded route registry differs from OpenAPI")
+    if not report["cases"] or any(
+        value not in [200, 401, 404, 503] for value in report["cases"].values()
+    ):
+        raise ValueError("Missing or invalid executed permission cases")
+
+
 def main():
     contract = yaml.safe_load((ROOT / "api/openapi.yaml").read_text())
     validate(contract)
+    resource_declarations(contract)
     for methods in contract["paths"].values():
         for operation in methods.values():
             if "x-permissions" not in operation or "x-rate-limit" not in operation:
@@ -57,6 +98,8 @@ def main():
     subprocess.run([sys.executable, "scripts/generate_api.py", "--check"], cwd=ROOT, check=True)
     if len(sys.argv) > 1:
         validate_report(contract, json.loads(Path(sys.argv[1]).read_text()))
+    if len(sys.argv) > 2:
+        validate_permission_matrix(contract, json.loads(Path(sys.argv[2]).read_text()))
     print("OpenAPI, response examples and generated DTOs validated.")
 
 

@@ -4,9 +4,10 @@ An early-stage, self-hosted file synchronization project. File integrity,
 explicit authorization and recoverable revisions are the design priorities.
 
 **Status:** M0 foundation is complete. The owner merged local identity/sessions
-and chunk/manifest primitives in PRs #80 and #81. FS-011 tenant/policy primitives
-are implemented for review. No resource routes, file synchronization or supported
-deployment releases are available. Use synthetic development data.
+and chunk/manifest primitives in PRs #80 and #81. Independent review and acceptance
+are recorded for FS-010/011/013. FS-012 guarded metadata reads are implemented for
+review. File synchronization and supported releases are unavailable; use synthetic
+development data.
 
 ## Development
 
@@ -24,7 +25,8 @@ python3 -m unittest discover -s tests/planning -v
 The binary also has an explicit development status server and migration runner.
 See [local stack setup](docs/operations/development-stack.md) and
 [API governance](docs/api/governance.md). See [local operator bootstrap and identity](docs/operations/local-identity.md).
-File and tenant/resource permission endpoints are not implemented.
+File transfer, tenant provisioning and grant-management endpoints are not implemented.
+The proposed metadata boundary is described in [ADR 0014](docs/adr/0014-resource-authorization.md).
 
 ## Roadmap and design
 

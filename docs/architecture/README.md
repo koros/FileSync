@@ -5,15 +5,16 @@ identity, policy, immutable history and resource heads; clients are untrusted.
 The current Rust scaffold has version, migration and status-server commands.
 The identity slice adds a reusable transport/storage-independent crypto crate,
 operator-only bootstrap and database-authoritative sessions. HTTP identity DTOs
-and adapters remain separate from those primitives. No file or tenant/resource
-policy API is implemented. The proposed FS-011 policy crate and migration add
-tenant-scoped constraints and pure self-only decisions; consuming boundaries
-remain FS-012. See [ADR 0013](../adr/0013-policy-model.md).
+and adapters remain separate from those primitives. The accepted policy crate and
+migration constrain tenant/workspace/resource context and implement pure self-only
+decisions ([ADR 0013](../adr/0013-policy-model.md)). FS-012 proposes a current-state
+metadata boundary in [ADR 0014](../adr/0014-resource-authorization.md). File transfer,
+provisioning and policy-management APIs are not implemented.
 
-The protocol crate implements bounded SHA-256/1 MiB manifests independently of
-identity, HTTP and storage. It validates structure, exact chunk bytes and complete
-stream integrity; it creates no revision or access capability. Its format and
-prototype limits are proposed in [ADR 0012](../adr/0012-manifest-primitives.md).
+The accepted protocol crate implements bounded SHA-256/1 MiB manifests independently
+of identity, HTTP and storage. It validates structure, exact chunk bytes and complete
+stream integrity, and creates no revision or access capability. See
+[ADR 0012](../adr/0012-manifest-primitives.md).
 
 ```mermaid
 flowchart LR

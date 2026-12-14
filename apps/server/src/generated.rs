@@ -6,17 +6,38 @@ use serde::{Deserialize, Serialize};
 /// Route for health.
 pub const HEALTH_PATH: &str = "/api/v1/health";
 
+/// Required actions for health.
+pub const HEALTH_PERMISSIONS: &[&str] = &[];
+
 /// Route for readiness.
 pub const READINESS_PATH: &str = "/api/v1/ready";
+
+/// Required actions for readiness.
+pub const READINESS_PERMISSIONS: &[&str] = &[];
 
 /// Route for login.
 pub const LOGIN_PATH: &str = "/api/v1/sessions";
 
+/// Required actions for login.
+pub const LOGIN_PERMISSIONS: &[&str] = &[];
+
 /// Route for current_identity.
 pub const CURRENT_IDENTITY_PATH: &str = "/api/v1/me";
 
+/// Required actions for current_identity.
+pub const CURRENT_IDENTITY_PERMISSIONS: &[&str] = &["authenticated"];
+
 /// Route for logout.
 pub const LOGOUT_PATH: &str = "/api/v1/sessions/current";
+
+/// Required actions for logout.
+pub const LOGOUT_PERMISSIONS: &[&str] = &["presented-session-only"];
+
+/// Route for resource_metadata.
+pub const RESOURCE_METADATA_PATH: &str = "/api/v1/resources/{resource_id}";
+
+/// Required actions for resource_metadata.
+pub const RESOURCE_METADATA_PERMISSIONS: &[&str] = &["discover"];
 
 /// Public process liveness response.
 #[derive(Debug, Deserialize, Serialize)]
@@ -88,4 +109,22 @@ pub struct Identity {
     pub user_id: String,
     /// Canonical local username.
     pub username: String,
+}
+
+/// Sensitive authorized metadata only; never log or debug-print names.
+///
+/// ```compile_fail
+/// fn require_debug<T: std::fmt::Debug>() {}
+/// require_debug::<filesync_server::generated::ResourceMetadata>();
+/// ```
+/// Sensitive authorized metadata only; never log or debug-print names.
+#[derive(Deserialize, Serialize)]
+#[serde(deny_unknown_fields)]
+pub struct ResourceMetadata {
+    /// Stable opaque resource identifier.
+    pub resource_id: String,
+    /// Display name only; not a path or storage key. DB enforces at most 255 UTF-8 bytes.
+    pub name: String,
+    /// Named resource kind; conveys no descendant access.
+    pub kind: String,
 }

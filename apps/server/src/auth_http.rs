@@ -40,7 +40,7 @@ fn failure(error: AuthError) -> Response {
     }
     response
 }
-fn bearer(headers: &HeaderMap) -> Result<&str, AuthError> {
+pub(crate) fn bearer(headers: &HeaderMap) -> Result<&str, AuthError> {
     if headers.get_all(header::AUTHORIZATION).iter().count() != 1 {
         return Err(AuthError::Unauthorized);
     }

@@ -93,10 +93,13 @@ def main():
             reports.mkdir(parents=True, exist_ok=True)
             report = reports / "status-contract.json"
             report.unlink(missing_ok=True)
+            policy_report = reports / "resource-permissions.json"
+            policy_report.unlink(missing_ok=True)
             env = {
                 **os.environ,
                 "FILESYNC_TEST_DATABASE_URL_FILE": str(secret_file),
                 "FILESYNC_TEST_CONTRACT_REPORT": str(report),
+                "FILESYNC_TEST_POLICY_REPORT": str(policy_report),
                 "FILESYNC_TEST_AUTH_REPORT": str(reports / "authentication.json"),
             }
             if args.coverage:
@@ -130,7 +133,9 @@ def main():
                     check=True,
                 )
             subprocess.run(
-                [sys.executable, "scripts/api_check.py", str(report)], cwd=ROOT, check=True
+                [sys.executable, "scripts/api_check.py", str(report), str(policy_report)],
+                cwd=ROOT,
+                check=True,
             )
             print(
                 "PASS: isolated PostgreSQL 18.7, empty migration/idempotence/constraints, live status contract; temporary container and credentials cleaned."

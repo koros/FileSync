@@ -28,9 +28,15 @@ async fn public_routes_have_bounded_generic_responses() -> Result<(), Box<dyn st
         ),
         (
             "GET",
-            "/api/v1/resources/unknown",
+            "/api/v1/unknown",
             404,
             serde_json::json!({"type":"urn:filesync:problem:not_found","title":"Not found","status":404,"code":"not_found"}),
+        ),
+        (
+            "GET",
+            "/api/v1/resources/unknown",
+            401,
+            serde_json::json!({"type":"urn:filesync:problem:unauthorized","title":"Invalid credentials","status":401,"code":"unauthorized"}),
         ),
         (
             "POST",

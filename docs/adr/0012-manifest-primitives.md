@@ -1,6 +1,6 @@
 # 0012: Bounded version-one manifest primitives
 
-- Status: Implemented proposal; independent integrity/security review pending
+- Status: Accepted implementation; independent human review confirmed 6 December 2026
 - Owner: FileSync maintainers
 - Issue: [FS-013](https://github.com/koros/FileSync/issues/13)
 - Builds on: ADR 0006; no storage or reuse authorization is introduced
@@ -62,3 +62,13 @@ the production oversize branch without hashing a GiB merely for coverage.
 The runtime module joins the enforced 90% critical-module line gate; test code
 lives in a separate file. Record executed evidence in the issue/PR before closure.
 Independent human review is required before merge by AGENTS.md and handoff 13.1.
+
+## Acceptance record
+
+On 6 December 2026 the owner explicitly confirmed in the implementation chat:
+“Yes, I independently reviewed all three” when asked about security/migration
+review of PRs #80, #81 and #82. The acceptance audit is recorded in issues
+FS-010, FS-011 and FS-013 with executed evidence and seven passing CI jobs on their exact
+PR heads and combined main `d9cb363`. This is explicit human confirmation,
+not an inferred review from a merge or a fabricated GitHub review. Earlier
+pending-review statements above describe the state before that confirmation.

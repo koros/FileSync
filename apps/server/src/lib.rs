@@ -1,9 +1,11 @@
-//! M0 status API and migration runner. No protected data routes exist.
+//! Bounded status, identity and current-policy resource metadata API.
 // SPDX-License-Identifier: Apache-2.0
 
 pub mod auth;
 mod auth_http;
 pub mod generated;
+pub mod resource_access;
+pub mod resource_http;
 pub mod secrets;
 
 use axum::{
@@ -64,10 +66,17 @@ pub async fn router(pool: PgPool) -> Result<Router, auth::AuthError> {
             state.clone(),
             auth_http::guard,
         ));
+    let resources = resource_http::routes()
+        .route_layer(middleware::from_fn(resource_http::path_limit))
+        .route_layer(middleware::from_fn_with_state(
+            state.clone(),
+            auth_http::guard,
+        ));
     Ok(Router::new()
         .route(generated::HEALTH_PATH, get(health))
         .route(generated::READINESS_PATH, get(readiness))
         .merge(identity)
+        .merge(resources)
         .fallback(not_found)
         .method_not_allowed_fallback(method_not_allowed)
         .with_state(state))
@@ -99,7 +108,12 @@ async fn readiness(State(state): State<ServerState>) -> Response {
 }
 
 async fn not_found() -> Response {
-    problem(StatusCode::NOT_FOUND, "not_found", "Not found")
+    let mut response = problem(StatusCode::NOT_FOUND, "not_found", "Not found");
+    response.headers_mut().insert(
+        header::CACHE_CONTROL,
+        header::HeaderValue::from_static("no-store"),
+    );
+    response
 }
 
 async fn method_not_allowed() -> Response {
