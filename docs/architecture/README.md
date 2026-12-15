@@ -16,6 +16,11 @@ of identity, HTTP and storage. It validates structure, exact chunk bytes and com
 stream integrity, and creates no revision or access capability. See
 [ADR 0012](../adr/0012-manifest-primitives.md).
 
+The storage crate adds write-only, bounded verified chunk ingestion, file/directory
+sync and immutable publication without physical reuse. It has no content retrieval
+or HTTP integration. Its Unix-only filesystem trust assumptions and remaining
+FS-014 gates are in [ADR 0015](../adr/0015-private-chunk-ingestion.md).
+
 ```mermaid
 flowchart LR
   Clients[CLI and future browser] --> API[Versioned API]

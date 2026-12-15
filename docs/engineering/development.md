@@ -73,5 +73,5 @@ secret detection, Markdown heading errors and Rust formatting errors are rejecte
 Only reviewed generated code may receive a future coverage exclusion. Security runtime modules (identity primitives, session service, identity transport
 and private-file input) require 90% line coverage each through coverage_gate.py.
 Test-only modules live in separate files and cannot inflate these percentages.
-Other critical domain modules will get the same gate as they arrive;
+Private chunk ingestion also requires 90% line coverage. Other critical domain modules will get the same gate as they arrive;
 changed-line tooling and branch coverage are not claimed implemented yet.

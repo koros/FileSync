@@ -6,7 +6,8 @@ explicit authorization and recoverable revisions are the design priorities.
 **Status:** M0 foundation is complete. The owner merged local identity/sessions
 and chunk/manifest primitives in PRs #80 and #81. Independent review and acceptance
 are recorded for FS-010/011/013. FS-012 guarded metadata reads are implemented for
-review. File synchronization and supported releases are unavailable; use synthetic
+review. FS-014 adds a write-only private chunk ingestion proposal; authorized
+content retrieval and revision integration remain pending. File synchronization and supported releases are unavailable; use synthetic
 development data.
 
 ## Development
