@@ -5,7 +5,10 @@ use std::os::unix::fs::{DirBuilderExt, PermissionsExt, symlink};
 struct Root(PathBuf);
 impl Root {
     fn new() -> io::Result<Self> {
-        let path = std::env::temp_dir()
+        Self::under(&std::env::temp_dir())
+    }
+    fn under(parent: &Path) -> io::Result<Self> {
+        let path = parent
             .canonicalize()?
             .join(format!("filesync-{}", Uuid::new_v4()));
         fs::DirBuilder::new().mode(0o700).create(&path)?;
@@ -178,11 +181,7 @@ fn concurrent_identical_chunks_remain_distinct() -> Result<(), Box<dyn std::erro
     Ok(())
 }
 
-#[test]
-fn crash_worker() -> Result<(), Box<dyn std::error::Error>> {
-    let Some(root) = std::env::var_os("FILESYNC_STORAGE_CRASH_ROOT") else {
-        return Ok(());
-    };
+fn crash_worker(root: &Path) -> Result<(), Box<dyn std::error::Error>> {
     struct CrashReader(bool);
     impl Read for CrashReader {
         fn read(&mut self, output: &mut [u8]) -> io::Result<usize> {
@@ -194,16 +193,22 @@ fn crash_worker() -> Result<(), Box<dyn std::error::Error>> {
             Ok(1)
         }
     }
-    BlobStore::open(Path::new(&root))?.put(CrashReader(false), 2, ContentHash::of(b"ab"))?;
-    Ok(())
+    BlobStore::open(root)?.put(CrashReader(false), 2, ContentHash::of(b"ab"))?;
+    Err("crash worker unexpectedly completed".into())
 }
 
 #[test]
 fn process_death_leaves_only_private_uncommitted_staging() -> Result<(), Box<dyn std::error::Error>>
 {
+    if let Some(root) = std::env::var_os("FILESYNC_STORAGE_CRASH_ROOT") {
+        return crash_worker(Path::new(&root));
+    }
     let root = Root::new()?;
     let status = std::process::Command::new(std::env::current_exe()?)
-        .args(["--exact", "tests::crash_worker"])
+        .args([
+            "--exact",
+            "tests::process_death_leaves_only_private_uncommitted_staging",
+        ])
         .env("FILESYNC_STORAGE_CRASH_ROOT", &root.0)
         .status()?;
     assert_eq!(status.code(), Some(42));
@@ -218,5 +223,203 @@ fn process_death_leaves_only_private_uncommitted_staging() -> Result<(), Box<dyn
     }
     BlobStore::open(&root.0)?.put(&b"ab"[..], 2, ContentHash::of(b"ab"))?;
     assert_eq!(root.count()?, 2);
+    Ok(())
+}
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum Boundary {
+    Write,
+    FileSync,
+    Publish,
+    DirectorySync,
+}
+
+struct FaultIo {
+    boundary: Boundary,
+    crash: bool,
+}
+impl FaultIo {
+    fn before(&self, boundary: Boundary) -> io::Result<()> {
+        if self.boundary == boundary && !self.crash {
+            return Err(io::ErrorKind::Other.into());
+        }
+        Ok(())
+    }
+    fn after(&self, boundary: Boundary) {
+        if self.boundary == boundary && self.crash {
+            std::process::exit(42);
+        }
+    }
+}
+impl StorageIo for FaultIo {
+    fn write(&mut self, file: &mut File, bytes: &[u8]) -> io::Result<()> {
+        if self.boundary == Boundary::Write && !self.crash {
+            // Model a partial disk-full write on the real staging file.
+            file.write_all(&bytes[..1])?;
+            return Err(io::ErrorKind::StorageFull.into());
+        }
+        LocalIo.write(file, bytes)?;
+        self.after(Boundary::Write);
+        Ok(())
+    }
+    fn sync_file(&mut self, file: &File) -> io::Result<()> {
+        self.before(Boundary::FileSync)?;
+        LocalIo.sync_file(file)?;
+        self.after(Boundary::FileSync);
+        Ok(())
+    }
+    fn publish(&mut self, staging: &Path, destination: &Path) -> io::Result<()> {
+        self.before(Boundary::Publish)?;
+        LocalIo.publish(staging, destination)?;
+        self.after(Boundary::Publish);
+        Ok(())
+    }
+    fn sync_directory(&mut self, directory: &File) -> io::Result<()> {
+        self.before(Boundary::DirectorySync)?;
+        LocalIo.sync_directory(directory)?;
+        self.after(Boundary::DirectorySync);
+        Ok(())
+    }
+}
+
+const BOUNDARIES: [(Boundary, &str); 4] = [
+    (Boundary::Write, "write"),
+    (Boundary::FileSync, "file-sync"),
+    (Boundary::Publish, "publish"),
+    (Boundary::DirectorySync, "directory-sync"),
+];
+
+#[test]
+fn storage_faults_never_acknowledge_or_damage_existing_content()
+-> Result<(), Box<dyn std::error::Error>> {
+    for (boundary, _) in BOUNDARIES {
+        let root = Root::new()?;
+        let store = BlobStore::open(&root.0)?;
+        let prior = store.put(&b"prior"[..], 5, ContentHash::of(b"prior"))?;
+        let prior_path = root.0.join(format!("{}.blob", prior.object_id()));
+        let mut fault = FaultIo {
+            boundary,
+            crash: false,
+        };
+        let error = if boundary == Boundary::Write {
+            io::ErrorKind::StorageFull
+        } else {
+            io::ErrorKind::Other
+        };
+        assert!(
+            matches!(store.put_with_io(&b"abc"[..], 3, ContentHash::of(b"abc"), &mut fault),
+            Err(StorageError::Io(kind)) if kind == error)
+        );
+        assert_eq!(fs::read(&prior_path)?, b"prior");
+        // Only a failed directory sync may have already published a complete orphan.
+        let orphan_count = usize::from(boundary == Boundary::DirectorySync);
+        assert_eq!(root.count()?, 1 + orphan_count);
+        for entry in fs::read_dir(&root.0)? {
+            let entry = entry?;
+            assert_eq!(
+                entry.path().extension().and_then(|s| s.to_str()),
+                Some("blob")
+            );
+            if entry.path() != prior_path {
+                assert_eq!(fs::read(entry.path())?, b"abc");
+            }
+        }
+        BlobStore::open(&root.0)?.put(&b"abc"[..], 3, ContentHash::of(b"abc"))?;
+        assert_eq!(root.count()?, 2 + orphan_count);
+    }
+    // The Linux harness supplies a dedicated 64-KiB tmpfs; default tests still
+    // exercise the full injected fault matrix above on every supported Unix host.
+    #[cfg(target_os = "linux")]
+    if let Some(parent) = std::env::var_os("FILESYNC_TEST_DISK_FULL_ROOT") {
+        let root = Root::under(Path::new(&parent))?;
+        let store = BlobStore::open(&root.0)?;
+        let prior = store.put(&b"prior"[..], 5, ContentHash::of(b"prior"))?;
+        let bytes = vec![0x5a; CHUNK_SIZE];
+        assert!(matches!(
+            store.put(
+                bytes.as_slice(),
+                bytes.len() as u32,
+                ContentHash::of(&bytes)
+            ),
+            Err(StorageError::Io(io::ErrorKind::StorageFull))
+        ));
+        assert_eq!(root.count()?, 1);
+        assert_eq!(
+            fs::read(root.0.join(format!("{}.blob", prior.object_id())))?,
+            b"prior"
+        );
+        store.put(&b"abc"[..], 3, ContentHash::of(b"abc"))?;
+        assert_eq!(root.count()?, 2);
+    }
+    Ok(())
+}
+
+#[test]
+fn publication_never_replaces_an_existing_object() -> Result<(), Box<dyn std::error::Error>> {
+    let root = Root::new()?;
+    let store = BlobStore::open(&root.0)?;
+    let prior = store.put(&b"prior"[..], 5, ContentHash::of(b"prior"))?;
+    let prior_path = root.0.join(format!("{}.blob", prior.object_id()));
+    let source = root.0.join("collision.stage");
+    fs::write(&source, b"replacement")?;
+    let result = LocalIo.publish(&source, &prior_path);
+    assert!(matches!(result, Err(error) if error.kind() == io::ErrorKind::AlreadyExists));
+    assert_eq!(fs::read(prior_path)?, b"prior");
+    assert_eq!(fs::read(source)?, b"replacement");
+    Ok(())
+}
+
+#[test]
+fn process_death_at_each_finalization_boundary_never_recovers_a_commit()
+-> Result<(), Box<dyn std::error::Error>> {
+    if let (Some(root), Some(mode)) = (
+        std::env::var_os("FILESYNC_STORAGE_FINALIZE_ROOT"),
+        std::env::var_os("FILESYNC_STORAGE_FINALIZE_POINT"),
+    ) {
+        let boundary = BOUNDARIES
+            .iter()
+            .find(|(_, name)| mode == *name)
+            .map(|(boundary, _)| *boundary)
+            .ok_or("invalid crash boundary")?;
+        let mut fault = FaultIo {
+            boundary,
+            crash: true,
+        };
+        BlobStore::open(Path::new(&root))?.put_with_io(
+            &b"abc"[..],
+            3,
+            ContentHash::of(b"abc"),
+            &mut fault,
+        )?;
+        return Err("finalization crash worker unexpectedly completed".into());
+    }
+    for (boundary, name) in BOUNDARIES {
+        let root = Root::new()?;
+        let status = std::process::Command::new(std::env::current_exe()?)
+            .args([
+                "--exact",
+                "tests::process_death_at_each_finalization_boundary_never_recovers_a_commit",
+            ])
+            .env("FILESYNC_STORAGE_FINALIZE_ROOT", &root.0)
+            .env("FILESYNC_STORAGE_FINALIZE_POINT", name)
+            .status()?;
+        assert_eq!(status.code(), Some(42));
+        let published = matches!(boundary, Boundary::Publish | Boundary::DirectorySync);
+        assert_eq!(root.count()?, if published { 2 } else { 1 });
+        for entry in fs::read_dir(&root.0)? {
+            let entry = entry?;
+            assert_eq!(fs::read(entry.path())?, b"abc");
+            assert_eq!(entry.metadata()?.permissions().mode() & 0o777, 0o600);
+        }
+        // Reopening neither promotes staging nor claims orphaned blobs as revisions.
+        let store = BlobStore::open(&root.0)?;
+        assert_eq!(root.count()?, if published { 2 } else { 1 });
+        let receipt = store.put(&b"abc"[..], 3, ContentHash::of(b"abc"))?;
+        assert_eq!(
+            fs::read(root.0.join(format!("{}.blob", receipt.object_id())))?,
+            b"abc"
+        );
+        assert_eq!(root.count()?, if published { 3 } else { 2 });
+    }
     Ok(())
 }

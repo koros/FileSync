@@ -53,9 +53,9 @@ must use the common current-policy evaluator before touching storage. No hash
 endpoint or metadata migration is introduced. Empty files use zero manifest
 chunks and need no zero-length blob.
 
-This slice does not complete FS-014: authorized revision retrieval, disk-full and
-sync/publication fault injection, crashes at each finalization boundary, restart
-recovery policy and Linux filesystem evidence remain required. Independent human
+This slice does not complete FS-014: authorized revision retrieval, operator
+recovery tooling, native Windows support and broader filesystem/power-loss
+evidence remain outstanding. Independent human
 review is required before merging this new storage boundary. FS-012 consuming
 storage permission tests remain pending until a real retrieval boundary exists.
 
@@ -65,5 +65,18 @@ Unit tests use isolated synthetic roots and check exact maximum-size bytes,
 owner-only modes, length/hash rejection, failed/interrupted readers, concurrent
 identical uploads, unsafe roots and symlink ancestors. A subprocess exits during
 streaming and demonstrates private uncommitted staging plus a successful subsequent
-ingestion. This is process-death evidence during staging, not a power-loss test.
+ingestion. Additional subprocesses exit immediately after writing, syncing the
+file, publishing the link and syncing the directory. Reopening never promotes
+staging or imports orphaned objects into metadata. Injected partial-write ENOSPC,
+file-sync, publication and directory-sync errors return no receipt and preserve
+existing content. A real hard-link collision test verifies no replacement.
+
+`python scripts/storage_linux.py` runs these tests in a pinned disposable Linux
+container. A dedicated 64-KiB tmpfs exercises a real kernel ENOSPC during a one-MiB
+write, verifies no receipt or new blob, preserves prior content and permits a
+subsequent small write after staging cleanup. The source snapshot is read-only;
+only container-owned temporary filesystems receive fixtures. Cleanup targets only
+the invocation's randomly named container, including on timeout. CI runs this
+harness after PostgreSQL coverage. These are process-death and I/O fault tests,
+not power-loss tests or proof of a transactional revision implementation.
 Executed commands and remaining validation limits are recorded in the session note.

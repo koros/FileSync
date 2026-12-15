@@ -35,6 +35,8 @@ inside the check commands.
 - `python scripts/check coverage`: cargo-llvm-cov with an 80% Rust line gate and
   local LCOV output; install the pinned tool first (below).
 - `cargo deny --locked check`: advisory, source and license policy.
+- `python scripts/storage_linux.py`: Docker-isolated Linux chunk storage tests,
+  real ENOSPC in a dedicated 64-KiB tmpfs, injected I/O faults and process crashes.
 - `actionlint -shellcheck=`: workflow lint (shellcheck integration is not yet
   configured; workflow command tests remain authoritative).
 
