@@ -1,5 +1,5 @@
 pre-commit==4.6.2
-ruff==0.17.6
+ruff==0.17.7
 pymarkdownlnt==0.9.42
 PyYAML==6.0.4
 
