@@ -28,6 +28,8 @@ See [local stack setup](docs/operations/development-stack.md) and
 [API governance](docs/api/governance.md). See [local operator bootstrap and identity](docs/operations/local-identity.md).
 File transfer, tenant provisioning and grant-management endpoints are not implemented.
 The proposed metadata boundary is described in [ADR 0014](docs/adr/0014-resource-authorization.md).
+FS-014 also provides an [offline, read-only storage inspection command](docs/operations/storage-inspection.md)
+for aggregate recovery triage; it does not repair or remove files.
 
 ## Roadmap and design
 

@@ -46,7 +46,9 @@ and tests before broadening that boundary. Private files are not encryption at r
 
 ## Retrieval and integration gate
 
-There is no read, existence, listing or HTTP API. A receipt exposes only an opaque
+There is no content read, existence or tenant-facing listing/HTTP API. An offline
+operator inspection command emits only bounded aggregate entry counts, as described
+below. A receipt exposes only an opaque
 object ID and cannot grant content access. Future revision persistence must bind
 object references to trusted resource/revision metadata, and content retrieval
 must use the common current-policy evaluator before touching storage. No hash
@@ -80,3 +82,21 @@ the invocation's randomly named container, including on timeout. CI runs this
 harness after PostgreSQL coverage. These are process-death and I/O fault tests,
 not power-loss tests or proof of a transactional revision implementation.
 Executed commands and remaining validation limits are recorded in the session note.
+
+## Offline operator inspection — 20 December 2026
+
+Add `filesync-server storage-inspect --root DIRECTORY` for read-only recovery
+triage, independent of database credentials. OS access to the existing private
+root is the operator boundary; no HTTP or grant bypass is introduced. Writers
+must be stopped and the trusted root kept unchanged; enumeration is not a locked
+snapshot. Return only staging/blob entry counts and their summed lengths, never
+paths, names, object identities or content. Hard links count separately and the
+length sum is not physical storage usage.
+
+Inspect at most 100,000 flat entries. Noncanonical/nil object names, unexpected
+extensions, symlinks, directories, special files, nonprivate modes, invalid lengths
+and any enumeration/metadata error reject the entire report. Staging may be empty;
+blobs must be nonempty and all entries must fit the fixed chunk limit. Incomplete
+scans return no counts. The command never deletes, promotes, repairs or marks an
+object reachable. A successful report does not establish integrity or safe cleanup.
+The [operator procedure](../operations/storage-inspection.md) documents these limits.

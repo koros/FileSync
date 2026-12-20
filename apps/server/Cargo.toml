@@ -11,6 +11,7 @@ publish = false
 workspace = true
 
 [dependencies]
+filesync-storage = { version = "=0.0.0", path = "../../crates/storage" }
 filesync-policy = { version = "=0.0.0", path = "../../crates/policy" }
 filesync-identity = { version = "=0.0.0", path = "../../crates/identity" }
 uuid = { version = "=1.29.3", features = ["v4"] }

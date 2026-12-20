@@ -1,4 +1,5 @@
-//! Write-only private chunk ingestion. No digest or receipt grants retrieval.
+//! Private chunk ingestion and offline aggregate inspection.
+//! No digest or receipt grants retrieval.
 //!
 //! The root and its ancestors must be operator-controlled, outside all synced
 //! workspaces, and must not be renamed or modified by other processes while open.
@@ -14,12 +15,15 @@ use std::{
 };
 use uuid::Uuid;
 
+mod inspection;
+pub use inspection::{Inspection, MAX_INSPECTION_ENTRIES};
+
 /// Field-free storage failure; paths and content are never retained.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum StorageError {
     /// The configured root is unsafe or this platform is unsupported.
     Configuration,
-    /// A chunk length is outside the version-one chunk bound.
+    /// A chunk length or inspection entry count exceeds its fixed bound.
     Limit,
     /// The complete stream differs from its declared length or digest.
     Integrity,

@@ -1,4 +1,4 @@
-//! Explicit FileSync M0 status server and migration command.
+//! Explicit FileSync status server and offline operator commands.
 // SPDX-License-Identifier: Apache-2.0
 
 use std::{io::Write, net::SocketAddr, path::Path, process::ExitCode};
@@ -26,6 +26,15 @@ async fn main() -> ExitCode {
                 }
             }
         }
+        [command, flag, path] if command == "storage-inspect" && flag == "--root" => {
+            match inspect_storage(Path::new(path)) {
+                Ok(()) => ExitCode::SUCCESS,
+                Err(message) => {
+                    let _ = writeln!(std::io::stderr().lock(), "{message}");
+                    ExitCode::FAILURE
+                }
+            }
+        }
         [argument] if argument == "serve" || argument == "migrate" => {
             let command = if argument == "serve" {
                 "serve"
@@ -43,11 +52,25 @@ async fn main() -> ExitCode {
         _ => {
             let _ = writeln!(
                 std::io::stderr().lock(),
-                "Usage: filesync-server --version | serve | migrate | bootstrap --credentials-file FILE"
+                "Usage: filesync-server --version | serve | migrate | bootstrap --credentials-file FILE | storage-inspect --root DIRECTORY"
             );
             ExitCode::from(2)
         }
     }
+}
+
+fn inspect_storage(root: &Path) -> Result<(), &'static str> {
+    let report = filesync_storage::BlobStore::open(root)
+        .and_then(|store| store.inspect())
+        .map_err(|_| "Storage inspection failed")?;
+    let result = serde_json::json!({
+        "schema_version": 1,
+        "dry_run": true,
+        "staging_entries": report.staging_entries,
+        "blob_entries": report.blob_entries,
+        "entry_bytes": report.entry_bytes,
+    });
+    writeln!(std::io::stdout().lock(), "{result}").map_err(|_| "Cannot write inspection report")
 }
 
 fn database_url(path: &Path) -> Result<zeroize::Zeroizing<String>, &'static str> {

@@ -375,6 +375,7 @@ dependencies = [
  "axum",
  "filesync-identity",
  "filesync-policy",
+ "filesync-storage",
  "getrandom 0.4.3",
  "http-body-util",
  "libc",

@@ -20,6 +20,8 @@ The storage crate adds write-only, bounded verified chunk ingestion, file/direct
 sync and immutable publication without physical reuse. It has no content retrieval
 or HTTP integration. Its Unix-only filesystem trust assumptions and remaining
 FS-014 gates are in [ADR 0015](../adr/0015-private-chunk-ingestion.md).
+An offline operator command can inspect bounded aggregate entry counts without
+reading content or modifying storage; it is not a reachability or integrity check.
 
 ```mermaid
 flowchart LR
