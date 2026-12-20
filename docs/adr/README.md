@@ -19,4 +19,5 @@ security or product semantics. Link the real issue and review evidence.
 - [0013: Explicit tenant-scoped policy model](0013-policy-model.md)
 - [0014: Current-policy resource metadata boundary](0014-resource-authorization.md)
 - [0015: Private chunk ingestion before revision integration](0015-private-chunk-ingestion.md)
+- [0016: Contextual verified chunk retrieval](0016-contextual-chunk-retrieval.md)
 - [Template](template.md)

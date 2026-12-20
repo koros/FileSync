@@ -46,7 +46,9 @@ and tests before broadening that boundary. Private files are not encryption at r
 
 ## Retrieval and integration gate
 
-There is no content read, existence or tenant-facing listing/HTTP API. An offline
+There is no tenant-facing content read, existence or listing/HTTP API. The
+contextual storage-read primitive and its consuming-adapter requirements are
+specified in [ADR 0016](0016-contextual-chunk-retrieval.md). An offline
 operator inspection command emits only bounded aggregate entry counts, as described
 below. A receipt exposes only an opaque
 object ID and cannot grant content access. Future revision persistence must bind

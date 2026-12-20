@@ -393,11 +393,14 @@ dependencies = [
 name = "filesync-storage"
 version = "0.0.0"
 dependencies = [
+ "filesync-policy",
  "filesync-protocol",
  "hex",
  "libc",
+ "serde_json",
  "sha2",
  "uuid",
+ "zeroize",
 ]
 
 [[package]]

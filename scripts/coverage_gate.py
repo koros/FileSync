@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 CRITICAL = [
+    "crates/storage/src/retrieval.rs",
     "crates/storage/src/inspection.rs",
     "crates/storage/src/lib.rs",
     "apps/server/src/resource_access.rs",

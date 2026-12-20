@@ -17,6 +17,10 @@ use uuid::Uuid;
 
 mod inspection;
 pub use inspection::{Inspection, MAX_INSPECTION_ENTRIES};
+mod retrieval;
+pub use retrieval::{
+    REVISION_READ_ACTIONS, ReadBinding, ReadPolicy, RetrievalError, VerifiedChunk,
+};
 
 /// Field-free storage failure; paths and content are never retained.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

@@ -17,9 +17,11 @@ stream integrity, and creates no revision or access capability. See
 [ADR 0012](../adr/0012-manifest-primitives.md).
 
 The storage crate adds write-only, bounded verified chunk ingestion, file/directory
-sync and immutable publication without physical reuse. It has no content retrieval
-or HTTP integration. Its Unix-only filesystem trust assumptions and remaining
+sync and immutable publication without physical reuse. It has no content-serving
+HTTP integration. Its Unix-only filesystem trust assumptions and remaining
 FS-014 gates are in [ADR 0015](../adr/0015-private-chunk-ingestion.md).
+The contextual chunk-read primitive checks trusted policy and verifies complete
+bytes; its database/session adapter is pending in [ADR 0016](../adr/0016-contextual-chunk-retrieval.md).
 An offline operator command can inspect bounded aggregate entry counts without
 reading content or modifying storage; it is not a reachability or integrity check.
 
