@@ -50,6 +50,13 @@ before a revocation can arrive later over the network; revocation cannot retract
 an in-flight response or erase delivered bytes. Requests after completed revocation
 load current state and cannot use an earlier positive decision.
 
+The loader is shared through a crate-private read transaction and locked resource
+context. It is never serialized or supplied by clients. The caller owns the
+transaction through materialization and commit, and can recheck session/grant
+expiry against the database clock before releasing a longer-lived projection.
+The metadata route still explicitly requires discover and returns the same fields
+and generic errors. This refactor alone adds no storage read or public API.
+
 ## Bounds and errors
 
 The shared sensitive-request gate admits 32 requests with a ten-second deadline.
