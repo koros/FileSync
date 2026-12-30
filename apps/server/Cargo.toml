@@ -13,7 +13,7 @@ workspace = true
 [dependencies]
 filesync-policy = { version = "=0.0.0", path = "../../crates/policy" }
 filesync-identity = { version = "=0.0.0", path = "../../crates/identity" }
-uuid = { version = "=1.29.3", features = ["v4"] }
+uuid = { version = "=1.30.0", features = ["v4"] }
 zeroize = "=1.9.2"
 getrandom = "=0.4.3"
 serde_json = "=1.0.157"

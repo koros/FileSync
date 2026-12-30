@@ -11,4 +11,4 @@ publish = false
 workspace = true
 
 [dependencies]
-uuid = "=1.29.3"
+uuid = "=1.30.0"
